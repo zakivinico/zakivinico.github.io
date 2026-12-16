@@ -24,9 +24,13 @@
   body { background: var(--bg); color: var(--text); font: 400 16px/1.6 Inter, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; border-radius: 6px; }
   h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; letter-spacing: -.02em; }
-  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
   .muted { color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .scrollbar { position: fixed; inset: 0 0 auto; height: 3px; z-index: 50; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; transform: scaleX(0); }
 
   nav { position: sticky; top: 0; z-index: 20; background: rgba(15,20,32,.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; gap: 16px; }
@@ -42,95 +46,155 @@
   .btn.dc { background: #5865f2; border-color: #5865f2; color: #fff; }
   .btn.sm { padding: 8px 14px; font-size: 13px; }
 
-  .hero { padding: 88px 0 72px; }
+  .hero { padding: 84px 0 72px; }
   .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
-  .hero h1 { font-size: clamp(40px, 6.4vw, 72px); }
-  .hero h1 span { color: var(--accent); }
+  .hero h1 { font-size: clamp(38px, 6vw, 68px); }
+  .rot { color: var(--accent); display: inline-block; transition: opacity .3s, translate .3s; }
+  .rot.out { opacity: 0; translate: 0 .3em; }
   .hero p { margin-top: 22px; font-size: 19px; color: var(--muted); max-width: 52ch; }
   .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .clients { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+  .clients a { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; transition: .2s; }
+  .clients a:hover { color: var(--text); border-color: var(--accent); }
   .photo { position: relative; justify-self: center; width: min(340px, 80vw); aspect-ratio: 1; }
   .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; border: 1px solid var(--line); position: relative; z-index: 1; transition: transform .3s; }
   .photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border-radius: 28px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); opacity: .55; transition: inset .3s; }
   .photo:hover::before { inset: 22px -22px -22px 22px; }
   .photo:hover img { transform: translate(-4px, -4px); }
 
-  section { padding: 88px 0; border-top: 1px solid var(--line); }
-  .head { margin-bottom: 36px; }
+  section { padding: 88px 0; border-top: 1px solid var(--line); scroll-margin-top: 62px; }
+  .head { margin-bottom: 32px; }
   .head h2 { font-size: clamp(30px, 4.2vw, 44px); }
-  .head p { color: var(--muted); margin-top: 10px; max-width: 60ch; }
+  .head p { color: var(--muted); margin-top: 10px; max-width: 62ch; }
 
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-  .tab { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font-weight: 500; transition: .2s; }
-  .tab:hover { color: var(--text); }
-  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .panel { display: none; grid-template-columns: 1fr 1.5fr; gap: 36px; align-items: start; animation: fade .35s ease; }
-  .panel.on { display: grid; }
-  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 32px; overflow-x: auto; scrollbar-width: none; }
+  .tabs [role="tab"] { position: relative; flex-shrink: 0; padding: 12px 18px; color: var(--muted); font-weight: 500; border-radius: 10px 10px 0 0; transition: color .2s, background .2s; }
+  .tabs [role="tab"]:hover { color: var(--text); background: var(--bg-2); }
+  .tabs [aria-selected="true"] { color: var(--text); }
+  .tabs [aria-selected="true"]::after { content: ""; position: absolute; inset: auto 10px 0; border-block-end: 3px solid var(--accent); }
+  .tabs small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+  .panels { display: grid; }
+  .panels > [role="tabpanel"] { grid-area: 1 / 1; }
+  .panels { view-transition-name: panels; }
+  ::view-transition-old(panels), ::view-transition-new(panels) { height: 100%; width: 100%; object-fit: none; object-position: top left; }
+  ::view-transition-group(panels) { animation-duration: .3s; }
+  .pane { display: grid; grid-template-columns: 1fr 1.55fr; gap: 40px; align-items: start; }
+  @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
   .info .kind { font-size: 13px; color: var(--accent-2); font-weight: 500; }
-  .info h3 { font-size: 28px; margin: 6px 0 14px; }
-  .info p { color: var(--muted); }
-  .info ul { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
-  .info li { padding-left: 22px; position: relative; }
-  .info li::before { content: ""; position: absolute; left: 0; top: .6em; width: 10px; height: 2px; background: var(--accent); }
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .info h3 { font-size: 30px; margin: 6px 0 12px; }
+  .info > p { color: var(--muted); }
+  .ba { display: grid; gap: 10px; margin-top: 22px; }
+  .ba div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg-2); }
+  .ba b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .ba .before b { color: var(--bad); }
+  .ba .after b { color: var(--good); }
+  .ba p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
   .stack span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
 
   .win { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 13px; position: relative; box-shadow: 0 30px 60px -35px rgba(0,0,0,.9); }
-  .win::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(360px circle at var(--mx, -999px) var(--my, -999px), rgba(37,128,255,.10), transparent 60%); }
+  .win::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(37,128,255,.09), transparent 60%); }
   .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--bg-3); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
   .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a4a6b; }
   .bar em { font-style: normal; margin-left: 8px; }
   .bar .demo { margin-left: auto; color: var(--accent-2); border: 1px solid rgba(0,200,255,.35); border-radius: 999px; padding: 1px 9px; font-size: 11px; }
-  .body { padding: 16px; display: grid; gap: 12px; }
-  .tile { background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-  .seg { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
-  .seg button { padding: 5px 12px; border-radius: 7px; color: var(--muted); font-size: 12px; }
-  .seg button.on { background: var(--bg-3); color: var(--text); }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .kpi small { display: block; color: var(--muted); font-size: 11px; }
-  .kpi strong { font-family: "Space Grotesk", sans-serif; font-size: 20px; }
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-  td { padding: 8px; border-bottom: 1px solid rgba(46,60,88,.5); }
-  tr:last-child td { border-bottom: 0; }
-  tbody tr { transition: background .15s; }
-  tbody tr:hover { background: rgba(37,128,255,.06); }
-  .chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid; }
+  .body { padding: 16px; display: grid; gap: 14px; }
+  .hint { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--accent-2); background: rgba(0,200,255,.07); border: 1px dashed rgba(0,200,255,.35); border-radius: 9px; padding: 7px 10px; }
+  .tile { background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
   .chip.g { color: var(--good); border-color: rgba(80,210,140,.4); }
   .chip.w { color: var(--warn); border-color: rgba(255,176,64,.4); }
   .chip.b { color: var(--accent-2); border-color: rgba(0,200,255,.4); }
   .chip.r { color: var(--bad); border-color: rgba(255,92,110,.4); }
-  .track { height: 6px; border-radius: 9px; background: var(--bg); overflow: hidden; }
+  .chip.m { color: var(--muted); border-color: var(--line); }
+  .track { height: 8px; border-radius: 9px; background: var(--bg); overflow: hidden; }
   .track b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 9px; transition: width .6s ease; }
+  .track b.red { background: var(--bad); }
+  .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ctrl button { padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-3); font-size: 13px; transition: .15s; }
+  .ctrl button:hover:not(:disabled) { border-color: var(--accent); }
+  .ctrl button:disabled { opacity: .4; cursor: default; }
+  .ctrl button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .seg { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button { padding: 5px 12px; border-radius: 7px; color: var(--muted); font-size: 12px; }
+  .seg button[aria-pressed="true"] { background: var(--bg-3); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
 
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; list-style: none; }
+  .steps button { width: 100%; text-align: left; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 12px; line-height: 1.3; transition: .2s; }
+  .steps b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 11px; color: var(--muted); }
+  .steps .done button { color: var(--text); border-color: rgba(80,210,140,.35); }
+  .steps .done b { color: var(--good); }
+  .steps [aria-current="step"] { color: var(--text); border-color: var(--accent); background: var(--accent-dim); }
+  .steps [aria-current="step"] b { color: var(--accent-2); }
+  .stage { min-height: 214px; display: grid; gap: 10px; align-content: start; view-transition-name: stage; }
+  .stage h4 { font: 600 15px Inter, sans-serif; }
+  .stage .why { color: var(--muted); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .row + .row { margin-top: 8px; }
+  .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kv div small { display: block; color: var(--muted); font-size: 11px; }
+  .kv div strong { font-family: "Space Grotesk", sans-serif; font-size: 17px; }
+  .label { display: grid; grid-template-columns: 1fr auto; gap: 10px; background: #f4f6fb; color: #0f1420; border-radius: 10px; padding: 12px; font-size: 12px; }
+  .label .bars { grid-column: 1 / -1; height: 34px; background: repeating-linear-gradient(90deg, #0f1420 0 2px, transparent 2px 4px, #0f1420 4px 5px, transparent 5px 8px, #0f1420 8px 11px, transparent 11px 13px); }
+  .log { font: 12px "Space Grotesk", monospace; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 3px; max-height: 84px; overflow: auto; }
+  .log span:last-child { color: var(--text); }
+
+  .day { display: grid; gap: 6px; }
+  .day label { display: flex; justify-content: space-between; font-size: 13px; }
+  .day strong { color: var(--accent-2); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .sum { display: flex; gap: 8px; flex-wrap: wrap; }
   .checks { display: grid; gap: 6px; }
-  .check { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-3); text-align: left; width: 100%; transition: .15s; }
+  .check { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-3); text-align: left; width: 100%; transition: border-color .15s, background .15s; }
   .check:hover { border-color: #46598a; }
-  .box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--muted); display: grid; place-items: center; flex-shrink: 0; transition: .15s; }
-  .check.done .box { background: var(--good); border-color: var(--good); }
-  .check.done .box::after { content: "✓"; color: #0f1420; font-size: 12px; font-weight: 700; }
-  .check.done .t { text-decoration: line-through; color: var(--muted); }
-  .check .d { margin-left: auto; font-size: 11px; color: var(--muted); }
+  .check.late { border-color: rgba(255,92,110,.45); background: rgba(255,92,110,.06); }
+  .box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--muted); display: grid; place-items: center; transition: .15s; }
+  .check[aria-pressed="true"] .box { background: var(--good); border-color: var(--good); }
+  .check[aria-pressed="true"] .box::after { content: "✓"; color: #0f1420; font-size: 12px; font-weight: 700; }
+  .check[aria-pressed="true"] .t { text-decoration: line-through; color: var(--muted); }
   .progress { display: flex; align-items: center; gap: 12px; }
-  .progress .track { flex: 1; height: 8px; }
+  .progress .track { flex: 1; }
 
-  .os-list { display: grid; gap: 6px; }
-  .os { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 9px; background: var(--bg-3); border: 1px solid var(--line); animation: fade .25s ease; }
-  .os code { font: 500 12px "Space Grotesk", monospace; color: var(--accent-2); }
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .col { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px; min-height: 230px; transition: border-color .15s, background .15s; }
+  .col[data-over] { border-color: var(--accent); background: var(--accent-dim); }
+  .col h4 { display: flex; justify-content: space-between; font: 600 12px Inter, sans-serif; color: var(--muted); padding: 4px 4px 8px; }
+  .col ul { list-style: none; display: grid; gap: 6px; min-height: 160px; align-content: start; }
+  .card { background: var(--bg-3); border: 1px solid var(--line); border-radius: 9px; padding: 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; position: relative; }
+  .card:has(.handle:focus-visible) { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+  .card.lift { z-index: 10; scale: 1.03; box-shadow: 0 16px 30px -10px rgba(0,0,0,.8); pointer-events: none; border-color: var(--accent); }
+  .handle { grid-row: span 2; width: 22px; border-radius: 6px; color: var(--muted); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; display: grid; place-items: center; font-size: 14px; letter-spacing: -2px; }
+  .handle:is(:hover, :focus-visible) { background: var(--bg-2); color: var(--text); }
+  html.grabbing, html.grabbing * { cursor: grabbing !important; }
+  .card code { font: 500 11px "Space Grotesk", monospace; color: var(--accent-2); }
+  .card .t { font-size: 12.5px; line-height: 1.35; }
+  .card .open { text-align: left; }
+  .card .open:hover .t { text-decoration: underline; }
+  .card .mv { grid-column: 2; display: flex; gap: 4px; justify-content: flex-end; }
+  .card .mv button { font-size: 11px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+  .card .mv button:hover { color: var(--text); border-color: var(--accent); }
+  .card .mv button[hidden] { display: none; }
+  dialog { margin: auto; width: min(440px, 92vw); background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  dialog::backdrop { background: rgba(5,8,14,.7); backdrop-filter: blur(3px); }
+  dialog h4 { font: 700 20px "Space Grotesk", sans-serif; margin: 4px 0 12px; }
+  dialog ol { padding-left: 18px; display: grid; gap: 6px; color: var(--muted); margin: 12px 0 18px; }
+  dialog form { display: flex; justify-content: flex-end; }
 
   .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; }
   .about p { color: var(--muted); font-size: 18px; }
   .about p + p { margin-top: 16px; }
   .skills { display: grid; gap: 10px; }
-  .skills div { display: flex; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); }
-  .skills span { color: var(--muted); font-size: 14px; }
+  .skills div { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); transition: border-color .2s, translate .2s; }
+  .skills div:hover { border-color: var(--accent); translate: 4px 0; }
+  .skills span { color: var(--muted); font-size: 14px; text-align: right; }
 
   .contact { text-align: center; }
   .contact h2 { font-size: clamp(34px, 5.5vw, 60px); }
   .contact p { color: var(--muted); margin: 16px auto 30px; }
   .contact .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
 
-  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 90px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   footer a:hover { color: var(--text); }
 
@@ -140,22 +204,37 @@
   .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--bg-3); border: 1px solid var(--line); padding: 10px 18px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; z-index: 40; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s; }
-  .reveal.on { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } * { animation: none !important; } }
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .scrollbar { animation: grow linear both; animation-timeline: scroll(root); }
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+  }
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes reveal { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes pop { from { opacity: 0; translate: 0 6px; } }
+  .pop { animation: pop .35s ease both; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .scrollbar, .pop { animation: none !important; }
+    .rot { transition: none; }
+  }
 
-  @media (max-width: 900px) {
-    .hero .wrap, .panel.on, .about { grid-template-columns: 1fr; }
+  @media (max-width: 960px) {
+    .hero .wrap, .pane, .about { grid-template-columns: 1fr; }
     .photo { grid-row: 1; width: 200px; }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     nav ul { display: none; }
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .hide-sm { display: none; }
+    .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .steps button { padding: 6px; }
+    .steps .lbl { display: none; }
+    .board { grid-template-columns: 1fr; }
+    .col { min-height: 0; }
+    .col ul { min-height: 52px; }
+    .kv { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
 <body>
+<div class="scrollbar" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
@@ -165,18 +244,23 @@
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
-    <a class="btn wa sm wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn wa sm wa-link" href="https://wa.me/5511947896428" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1>Oi, eu sou o Vinicius. Faço <span>sistemas</span> para empresas.</h1>
-      <p>Sistemas internos e automações sob medida para fábrica, escritório de contabilidade e aviação.</p>
+      <h1>Oi, eu sou o Vinicius. Faço sistemas para <span class="rot" id="rot">fábricas</span>.</h1>
+      <p>Sistemas internos e automações sob medida: o que hoje é planilha, papel ou lembrete de cabeça vira uma tela simples que a equipe usa todo dia.</p>
       <div class="cta">
-        <a class="btn wa wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
-        <button class="btn dc copy-dc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.3 15.3 0 0 0-4.6 0L9.9 4a16.5 16.5 0 0 0-4.1 1.3C3.2 9.2 2.5 13 2.8 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM9.1 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm5.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>Discord: zakivinico</button>
+        <a class="btn wa wa-link" href="https://wa.me/5511947896428" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
+        <button type="button" class="btn dc copy-dc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.3 15.3 0 0 0-4.6 0L9.9 4a16.5 16.5 0 0 0-4.1 1.3C3.2 9.2 2.5 13 2.8 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM9.1 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm5.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>Discord: zakivinico</button>
+      </div>
+      <div class="clients">
+        <a href="#trabalhos" data-go="t-na">Nova Aliança Embalagens</a>
+        <a href="#trabalhos" data-go="t-nc">Newcont</a>
+        <a href="#trabalhos" data-go="t-aa">Alfa Aeronáutica</a>
       </div>
     </div>
     <div class="photo"><img src="foto.png" alt="Foto de Vinicius Belson"></div>
@@ -187,95 +271,113 @@
   <div class="wrap">
     <div class="head reveal">
       <h2>Trabalhos</h2>
-      <p>As telas abaixo são exemplos para você clicar e testar. Nomes e números são fictícios.</p>
+      <p>Cada aba mostra uma demonstração que você pode usar. Elas imitam o funcionamento real, mas nomes e números são inventados.</p>
     </div>
 
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-tab="na">Nova Aliança Embalagens</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="nc">Newcont</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="aa">Alfa Aeronáutica</button>
+    <div class="tabs" role="tablist" aria-label="Clientes">
+      <button type="button" role="tab" id="t-na" aria-selected="true">Nova Aliança Embalagens<small>ERP da fábrica</small></button>
+      <button type="button" role="tab" id="t-nc" aria-selected="false" tabindex="-1">Newcont<small>Rotinas da contabilidade</small></button>
+      <button type="button" role="tab" id="t-aa" aria-selected="false" tabindex="-1">Alfa Aeronáutica<small>Ordens de serviço</small></button>
     </div>
 
-    <div class="panel on" id="na" role="tabpanel">
-      <div class="info">
-        <div class="kind">Fábrica de embalagens · ERP interno</div>
-        <h3>SINA</h3>
-        <p>O sistema que a fábrica usa no dia a dia, do chão de produção ao financeiro.</p>
-        <ul>
-          <li>Produção, estoque e pedidos B2B</li>
-          <li>Vendas na Shopee, Mercado Livre e TikTok Shop</li>
-          <li>Notas fiscais, compras e financeiro</li>
-          <li>Ponto dos funcionários com reconhecimento facial</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>Flask</span><span>SQLite</span><span>JavaScript</span></div>
-      </div>
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><em>SINA</em><span class="demo">dados fictícios</span></div>
-        <div class="body">
-          <div class="seg" id="na-seg">
-            <button class="on" data-v="prod">Produção</button>
-            <button data-v="est">Estoque</button>
-            <button data-v="ped">Pedidos</button>
-          </div>
-          <div class="kpis" id="na-kpis"></div>
-          <div class="tile" style="padding:4px 4px"><table><thead id="na-th"></thead><tbody id="na-tb"></tbody></table></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="nc" role="tabpanel">
-      <div class="info">
-        <div class="kind">Escritório de contabilidade · Sistema e automação</div>
-        <h3>Newcont</h3>
-        <p>Sistema e automações para organizar as rotinas mensais do escritório e acompanhar o que falta entregar para cada cliente.</p>
-        <ul>
-          <li>Checklist de obrigações por empresa</li>
-          <li>Acompanhamento de prazos do mês</li>
-          <li>Menos trabalho manual e retrabalho</li>
-        </ul>
-      </div>
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><em>Rotinas do mês</em><span class="demo">dados fictícios</span></div>
-        <div class="body">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-            <div class="seg" id="nc-seg">
-              <button class="on" data-v="0">Empresa Exemplo A</button>
-              <button data-v="1">Empresa Exemplo B</button>
+    <div class="panels">
+      <div role="tabpanel" id="p-na" aria-labelledby="t-na">
+        <div class="pane">
+          <div class="info">
+            <div class="kind">Fábrica de embalagens · ERP interno</div>
+            <h3>SINA</h3>
+            <p>O sistema que a fábrica usa do pedido à entrega: produção, estoque, vendas B2B e marketplaces, notas fiscais, compras, financeiro e ponto dos funcionários.</p>
+            <div class="ba">
+              <div class="before"><b>Antes</b><p>Pedido anotado à mão, estoque conferido no olho e nota digitada de novo em outro programa.</p></div>
+              <div class="after"><b>Depois</b><p>O pedido entra sozinho e passa por estoque, produção, nota e expedição sem ninguém redigitar nada.</p></div>
             </div>
-            <span class="muted" style="font-size:12px">Clique para marcar</span>
+            <div class="stack"><span>Python</span><span>Flask</span><span>SQLite</span><span>JavaScript</span><span>Shopee · Mercado Livre · TikTok Shop</span></div>
           </div>
-          <div class="checks" id="nc-list"></div>
-          <div class="progress"><div class="track"><b id="nc-bar"></b></div><strong id="nc-pct">0%</strong></div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><em>SINA · caminho de um pedido</em><span class="demo">dados fictícios</span></div>
+            <div class="body">
+              <div class="hint">▶ Siga um pedido da Shopee até a expedição. Use “Avançar” ou clique nas etapas.</div>
+              <ol class="steps" id="na-steps"></ol>
+              <div class="stage tile" id="na-stage" aria-live="polite"></div>
+              <div class="ctrl">
+                <button type="button" id="na-prev">◀ Voltar</button>
+                <button type="button" id="na-next" class="primary">Avançar ▶</button>
+                <button type="button" id="na-play" aria-pressed="false">Reproduzir</button>
+              </div>
+              <div class="log" id="na-log" aria-label="Histórico do pedido"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="panel" id="aa" role="tabpanel">
-      <div class="info">
-        <div class="kind">Aviação · Sistema e automação</div>
-        <h3>Alfa Aeronáutica</h3>
-        <p>Sistema interno e automações para controlar ordens de serviço e acompanhar o andamento de cada uma.</p>
-        <ul>
-          <li>Ordens de serviço com status</li>
-          <li>Filtros rápidos para a equipe</li>
-          <li>Histórico em um só lugar</li>
-        </ul>
-      </div>
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><em>Ordens de serviço</em><span class="demo">dados fictícios</span></div>
-        <div class="body">
-          <div class="seg" id="aa-seg">
-            <button class="on" data-v="all">Todas</button>
-            <button data-v="a">Abertas</button>
-            <button data-v="e">Em andamento</button>
-            <button data-v="c">Concluídas</button>
+      <div role="tabpanel" id="p-nc" aria-labelledby="t-nc" hidden="until-found">
+        <div class="pane">
+          <div class="info">
+            <div class="kind">Escritório de contabilidade · Sistema e automação</div>
+            <h3>Newcont</h3>
+            <p>Sistema e automações para organizar as rotinas do mês e enxergar, por empresa, o que já foi entregue e o que está para vencer.</p>
+            <div class="ba">
+              <div class="before"><b>Antes</b><p>Uma planilha por cliente e prazos lembrados de cabeça. O atraso só aparecia quando o cliente reclamava.</p></div>
+              <div class="after"><b>Depois</b><p>Cada obrigação tem prazo e situação. O que vence hoje ou já atrasou aparece em destaque.</p></div>
+            </div>
           </div>
-          <div class="os-list" id="aa-list"></div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><em>Rotinas do mês</em><span class="demo">dados fictícios</span></div>
+            <div class="body">
+              <div class="hint">▶ Arraste o dia do mês e veja o que atrasa. Clique numa tarefa para marcar como entregue.</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <div class="seg" id="nc-seg" role="group" aria-label="Empresa">
+                  <button type="button" aria-pressed="true" data-v="0">Empresa Exemplo A</button>
+                  <button type="button" aria-pressed="false" data-v="1">Empresa Exemplo B</button>
+                </div>
+                <div class="sum" id="nc-sum" aria-live="polite"></div>
+              </div>
+              <div class="day tile">
+                <label for="nc-day"><span>Dia do mês</span><strong id="nc-dayv">12</strong></label>
+                <input type="range" id="nc-day" min="1" max="30" value="12">
+              </div>
+              <div class="checks" id="nc-list"></div>
+              <div class="progress"><div class="track"><b id="nc-bar"></b></div><strong id="nc-pct">0%</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-aa" aria-labelledby="t-aa" hidden="until-found">
+        <div class="pane">
+          <div class="info">
+            <div class="kind">Aviação · Sistema e automação</div>
+            <h3>Alfa Aeronáutica</h3>
+            <p>Sistema interno e automações para controlar ordens de serviço: quem está fazendo o quê, em que etapa está e o que já foi concluído.</p>
+            <div class="ba">
+              <div class="before"><b>Antes</b><p>Ordens em papel e mensagens soltas. Para saber o andamento, era preciso perguntar.</p></div>
+              <div class="after"><b>Depois</b><p>Um quadro com todas as ordens. Mover o cartão atualiza a situação para toda a equipe.</p></div>
+            </div>
+          </div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><em>Quadro de ordens de serviço</em><span class="demo">dados fictícios</span></div>
+            <div class="body">
+              <div class="hint">▶ Arraste um cartão pela alça ⋮⋮ para outra coluna, ou use as setas. Clique no nome para ver os detalhes.</div>
+              <div class="board" id="aa-board">
+                <div class="col" data-col="a"><h4>Aberta <span class="n"></span></h4><ul></ul></div>
+                <div class="col" data-col="e"><h4>Em andamento <span class="n"></span></h4><ul></ul></div>
+                <div class="col" data-col="c"><h4>Concluída <span class="n"></span></h4><ul></ul></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<dialog id="aa-dlg" aria-labelledby="aa-dlg-t">
+  <code id="aa-dlg-c" class="muted"></code>
+  <h4 id="aa-dlg-t"></h4>
+  <span id="aa-dlg-s"></span>
+  <ol id="aa-dlg-l"></ol>
+  <form method="dialog"><div class="ctrl"><button class="primary">Fechar</button></div></form>
+</dialog>
 
 <section id="sobre">
   <div class="wrap about">
@@ -298,27 +400,36 @@
     <h2>Vamos conversar?</h2>
     <p>Me chama no WhatsApp ou no Discord.</p>
     <div class="cta">
-      <a class="btn wa wa-link" href="#" target="_blank" rel="noopener">WhatsApp (11) 94789-6428</a>
-      <button class="btn dc copy-dc">Discord: zakivinico</button>
+      <a class="btn wa wa-link" href="https://wa.me/5511947896428" target="_blank" rel="noopener">WhatsApp (11) 94789-6428</a>
+      <button type="button" class="btn dc copy-dc">Discord: zakivinico</button>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> Vinicius Belson</span>
+    <span>© <span id="year">2026</span> Vinicius Belson</span>
     <a href="https://github.com/zakivinico" target="_blank" rel="noopener">github.com/zakivinico</a>
   </div>
 </footer>
 
-<a class="float wa-link" href="#" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
-<div class="toast" id="toast"></div>
+<a class="float wa-link" href="https://wa.me/5511947896428" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
 
 <script>
 const WA = "https://wa.me/5511947896428?text=" + encodeURIComponent("Oi Vinicius, vi seu portfólio!");
 const DISCORD = "zakivinico";
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function vt(fn) {
+  if (!document.startViewTransition || reduced || document.visibilityState !== "visible") { fn(); return null; }
+  const t = document.startViewTransition(fn);
+  t.ready.catch(() => {});
+  t.finished.catch(() => {});
+  return t;
+}
 
 $$(".wa-link").forEach(a => a.href = WA);
 $("#year").textContent = new Date().getFullYear();
@@ -328,30 +439,111 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add("on");
   clearTimeout(t._h);
-  t._h = setTimeout(() => t.classList.remove("on"), 2200);
+  t._h = setTimeout(() => t.classList.remove("on"), 2400);
 }
-$$(".copy-dc").forEach(b => b.onclick = async () => {
+let liveTimer;
+function announce(msg) {
+  const l = $("#live");
+  l.textContent = "";
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => l.textContent = msg, 120);
+}
+$$(".copy-dc").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(DISCORD); toast("Usuário do Discord copiado: " + DISCORD); }
   catch { toast("Discord: " + DISCORD); }
-});
+}));
 
-$$(".tab").forEach(tab => tab.onclick = () => {
-  $$(".tab").forEach(t => t.setAttribute("aria-selected", t === tab));
-  $$(".panel").forEach(p => p.classList.toggle("on", p.id === tab.dataset.tab));
-});
-
-function seg(id, fn) {
-  const el = $(id);
-  el.addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    el.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    fn(b.dataset.v);
-  });
+const words = ["fábricas", "escritórios de contabilidade", "empresas de aviação"];
+if (!reduced) {
+  let wi = 0;
+  const rot = $("#rot");
+  setInterval(() => {
+    rot.classList.add("out");
+    setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove("out"); }, 300);
+  }, 2600);
 }
 
-function count(el, to, fmt) {
-  const t0 = performance.now(), d = 600;
+const tabs = $$('[role="tab"]');
+function selectTab(tab, focus) {
+  if (tab.getAttribute("aria-selected") === "true") { if (focus) tab.focus(); return; }
+  vt(() => {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.id.replace("t-", "p-"));
+      if (on) p.removeAttribute("hidden"); else p.hidden = "until-found";
+    });
+  });
+  if (focus) tab.focus();
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectTab(t));
+  t.addEventListener("keydown", e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); selectTab(tabs[(i + k + tabs.length) % tabs.length], true); }
+    if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+    if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+  });
+});
+$$('[role="tabpanel"]').forEach(p => p.addEventListener("beforematch", () => selectTab(document.getElementById(p.id.replace("p-", "t-")))));
+$$("[data-go]").forEach(a => a.addEventListener("click", () => selectTab(document.getElementById(a.dataset.go))));
+
+const NA = [
+  { t: "Pedido chega", log: "Pedido #4821 recebido da Shopee",
+    html: `<h4>Novo pedido #4821 · Shopee</h4><p class="why">O pedido entra sozinho pela integração com o marketplace. Ninguém digita nada.</p>
+      <div class="row"><span>Saco 30x40 · 2.000 un</span><span class="chip b">Novo</span></div>
+      <div class="row"><span>Saco 50x70 · 1.500 un</span><span class="chip b">Novo</span></div>` },
+  { t: "Estoque", log: "Estoque reservado; faltam 600 un de Saco 50x70",
+    html: `<h4>Conferência de estoque</h4><p class="why">O sistema reserva o que tem em estoque e mostra exatamente o que falta.</p>
+      <div class="row"><span>Saco 30x40 · reserva 2.000 de 8.200</span><span class="chip g">OK</span></div><div class="track"><b data-w="24"></b></div>
+      <div class="row"><span>Saco 50x70 · reserva 900 de 1.500</span><span class="chip r">Faltam 600</span></div><div class="track"><b class="red" data-w="60"></b></div>` },
+  { t: "Produção", log: "OP-118 criada na Máquina 2 (600 un)",
+    html: `<h4>Ordem de produção OP-118</h4><p class="why">O que faltou vira uma ordem para a máquina que está livre.</p>
+      <div class="kv"><div><small>Item</small><strong>Saco 50x70</strong></div><div><small>Quantidade</small><strong>600 un</strong></div><div><small>Máquina</small><strong>2</strong></div></div>
+      <div class="row"><span>Produzindo…</span><span class="chip g" id="na-op">0%</span></div><div class="track"><b data-w="100" style="transition-duration:1.6s"></b></div>` },
+  { t: "Nota fiscal", log: "NF-e 000.123 autorizada",
+    html: `<h4>Nota fiscal emitida</h4><p class="why">Com tudo separado, a nota sai direto do pedido, sem redigitar cliente nem itens.</p>
+      <div class="kv"><div><small>Número</small><strong>000.123</strong></div><div><small>Valor</small><strong>R$ 1.480,00</strong></div><div><small>Situação</small><strong style="color:var(--good)">Autorizada</strong></div></div>` },
+  { t: "Expedição", log: "Pedido #4821 enviado",
+    html: `<h4>Pronto para envio</h4><p class="why">Etiqueta impressa e pedido marcado como enviado. O marketplace é atualizado.</p>
+      <div class="label"><b>PEDIDO #4821</b><b>Shopee</b><span>Cliente Exemplo · São Paulo/SP</span><span>2 volumes</span><div class="bars"></div></div>` },
+];
+let naStep = 0, naTimer = null;
+const naLog = [];
+function renderNA() {
+  $("#na-steps").innerHTML = NA.map((s, i) =>
+    `<li class="${i < naStep ? "done" : ""}"><button type="button" data-i="${i}" ${i === naStep ? 'aria-current="step"' : ""}><b>${i < naStep ? "✓" : i + 1}</b><span class="lbl">${s.t}</span></button></li>`).join("");
+  const t = vt(() => { $("#na-stage").innerHTML = NA[naStep].html; });
+  (t?.updateCallbackDone ?? Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$("#na-stage b[data-w]").forEach(b => b.style.width = b.dataset.w + "%");
+    const op = $("#na-op");
+    if (op) count(op, 100, v => Math.round(v) + "%", 1600);
+  })));
+  const time = `09:${String(12 + naStep * 7).padStart(2, "0")}`;
+  naLog.length = naStep + 1;
+  naLog[naStep] = `${time}  ${NA[naStep].log}`;
+  $("#na-log").innerHTML = naLog.map(l => `<span>${l}</span>`).join("");
+  $("#na-prev").disabled = naStep === 0;
+  $("#na-next").textContent = naStep === NA.length - 1 ? "Recomeçar ↺" : "Avançar ▶";
+}
+function fillLog() { for (let i = 0; i <= naStep; i++) naLog[i] = `09:${String(12 + i * 7).padStart(2, "0")}  ${NA[i].log}`; }
+function goNA(i) { naStep = Math.max(0, Math.min(NA.length - 1, i)); fillLog(); renderNA(); }
+$("#na-steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stopPlay(); goNA(+b.dataset.i); } });
+$("#na-prev").addEventListener("click", () => { stopPlay(); goNA(naStep - 1); });
+$("#na-next").addEventListener("click", () => { stopPlay(); goNA(naStep === NA.length - 1 ? 0 : naStep + 1); });
+function stopPlay() { clearInterval(naTimer); naTimer = null; $("#na-play").setAttribute("aria-pressed", "false"); $("#na-play").textContent = "Reproduzir"; }
+$("#na-play").addEventListener("click", () => {
+  if (naTimer) return stopPlay();
+  if (naStep === NA.length - 1) goNA(0);
+  $("#na-play").setAttribute("aria-pressed", "true");
+  $("#na-play").textContent = "Pausar";
+  naTimer = setInterval(() => { if (naStep === NA.length - 1) return stopPlay(); goNA(naStep + 1); }, 2400);
+});
+goNA(0);
+
+function count(el, to, fmt, d = 600) {
+  const t0 = performance.now();
   const step = now => {
     const k = Math.min(1, (now - t0) / d), v = to * (1 - Math.pow(1 - k, 3));
     el.textContent = fmt(v);
@@ -359,103 +551,150 @@ function count(el, to, fmt) {
   };
   requestAnimationFrame(step);
 }
-const int = v => Math.round(v).toLocaleString("pt-BR");
-
-const NA = {
-  prod: {
-    kpis: [["Ordens hoje", 18, int], ["Produzido (un)", 12460, int], ["Eficiência", 87, v => Math.round(v) + "%"]],
-    th: ["Máquina", "Item", "Andamento", "Status"],
-    rows: [
-      ["Máquina 1", "Saco 30x40", 72, '<span class="chip g">Rodando</span>'],
-      ["Máquina 2", "Saco 50x70", 45, '<span class="chip g">Rodando</span>'],
-      ["Máquina 3", "Bobina 40cm", 100, '<span class="chip b">Concluída</span>'],
-      ["Máquina 4", "Saco 20x30", 12, '<span class="chip w">Setup</span>'],
-    ], bar: 2,
-  },
-  est: {
-    kpis: [["Itens", 342, int], ["Abaixo do mínimo", 7, int], ["Giro (dias)", 21, int]],
-    th: ["Item", "Saldo", "Mínimo", "Situação"],
-    rows: [
-      ["Saco 30x40", "8.200", "5.000", '<span class="chip g">OK</span>'],
-      ["Saco 50x70", "1.150", "3.000", '<span class="chip r">Repor</span>'],
-      ["Bobina 40cm", "64", "40", '<span class="chip g">OK</span>'],
-      ["Caixa P", "390", "400", '<span class="chip w">Atenção</span>'],
-    ],
-  },
-  ped: {
-    kpis: [["Pedidos hoje", 53, int], ["A expedir", 21, int], ["Atrasados", 2, int]],
-    th: ["Pedido", "Canal", "Cliente", "Status"],
-    rows: [
-      ["#4821", "Shopee", "Cliente Exemplo", '<span class="chip b">Separando</span>'],
-      ["#4822", "B2B", "Empresa Fictícia", '<span class="chip g">Faturado</span>'],
-      ["#4823", "Mercado Livre", "Cliente Teste", '<span class="chip w">Aguardando</span>'],
-      ["#4824", "TikTok Shop", "Cliente Demo", '<span class="chip r">Atrasado</span>'],
-    ],
-  },
-};
-function renderNA(v) {
-  const d = NA[v];
-  $("#na-kpis").innerHTML = d.kpis.map(k => `<div class="tile kpi"><small>${k[0]}</small><strong>0</strong></div>`).join("");
-  $$("#na-kpis strong").forEach((el, i) => count(el, d.kpis[i][1], d.kpis[i][2]));
-  $("#na-th").innerHTML = "<tr>" + d.th.map((h, i) => `<th class="${i === 2 && d.bar ? "hide-sm" : ""}">${h}</th>`).join("") + "</tr>";
-  $("#na-tb").innerHTML = d.rows.map(r => "<tr>" + r.map((c, i) =>
-    i === d.bar ? `<td class="hide-sm"><div class="track" style="width:110px"><b data-w="${c}"></b></div></td>` : `<td>${c}</td>`
-  ).join("") + "</tr>").join("");
-  requestAnimationFrame(() => $$("#na-tb b[data-w]").forEach(b => b.style.width = b.dataset.w + "%"));
-}
-seg("#na-seg", renderNA);
-renderNA("prod");
 
 const NC = [
-  [["Folha de pagamento", "dia 05", true], ["FGTS", "dia 07", true], ["DAS / Simples", "dia 20", false], ["DCTFWeb", "dia 15", false], ["Envio de guias ao cliente", "dia 10", true]],
-  [["Folha de pagamento", "dia 05", true], ["FGTS", "dia 07", false], ["Apuração de impostos", "dia 18", false], ["Conciliação bancária", "dia 25", false], ["Envio de guias ao cliente", "dia 10", false]],
+  [["Folha de pagamento", 5, true], ["FGTS", 7, true], ["Envio de guias ao cliente", 10, false], ["DCTFWeb", 15, false], ["DAS / Simples Nacional", 20, false], ["Conciliação bancária", 25, false]],
+  [["Folha de pagamento", 5, true], ["FGTS", 7, false], ["Envio de guias ao cliente", 10, false], ["Apuração de impostos", 12, false], ["DCTFWeb", 15, false], ["Fechamento contábil", 28, false]],
 ];
 let ncCur = 0;
+function ncStatus(it, day) {
+  if (it[2]) return ['<span class="chip g">Entregue</span>', "ok"];
+  if (day > it[1]) return [`<span class="chip r">Atrasada ${day - it[1]}d</span>`, "late"];
+  if (day === it[1]) return ['<span class="chip w">Vence hoje</span>', "today"];
+  if (it[1] - day <= 3) return [`<span class="chip b">Em ${it[1] - day}d</span>`, "soon"];
+  return [`<span class="chip m">dia ${it[1]}</span>`, "later"];
+}
 function renderNC() {
-  const list = NC[ncCur];
+  const day = +$("#nc-day").value, list = NC[ncCur];
+  $("#nc-dayv").textContent = day;
+  const st = list.map(it => ncStatus(it, day));
   $("#nc-list").innerHTML = list.map((it, i) =>
-    `<button class="check ${it[2] ? "done" : ""}" data-i="${i}"><span class="box"></span><span class="t">${it[0]}</span><span class="d">${it[1]}</span></button>`).join("");
-  const pct = Math.round(list.filter(x => x[2]).length / list.length * 100);
+    `<button type="button" class="check ${st[i][1] === "late" ? "late" : ""}" aria-pressed="${it[2]}" data-i="${i}"><span class="box"></span><span class="t">${it[0]}</span>${st[i][0]}</button>`).join("");
+  const done = list.filter(x => x[2]).length, late = st.filter(s => s[1] === "late").length, today = st.filter(s => s[1] === "today").length;
+  $("#nc-sum").innerHTML = `<span class="chip g">${done}/${list.length} entregues</span>` + (late ? `<span class="chip r">${late} atrasada${late > 1 ? "s" : ""}</span>` : "") + (today ? `<span class="chip w">${today} vence hoje</span>` : "");
+  const pct = Math.round(done / list.length * 100);
   $("#nc-bar").style.width = pct + "%";
   $("#nc-pct").textContent = pct + "%";
 }
+$("#nc-day").addEventListener("input", renderNC);
 $("#nc-list").addEventListener("click", e => {
   const b = e.target.closest(".check");
   if (!b) return;
   const it = NC[ncCur][b.dataset.i];
   it[2] = !it[2];
   renderNC();
+  $(`#nc-list [data-i="${b.dataset.i}"]`).focus();
   if (NC[ncCur].every(x => x[2])) toast("Tudo entregue neste mês ✓");
 });
-seg("#nc-seg", v => { ncCur = +v; renderNC(); });
+$("#nc-seg").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $$("#nc-seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  ncCur = +b.dataset.v;
+  renderNC();
+});
 renderNC();
 
+const COLS = ["a", "e", "c"], COL_NAME = { a: "Aberta", e: "Em andamento", c: "Concluída" };
 const AA = [
-  ["OS-0142", "Inspeção de rotina", "a"],
-  ["OS-0143", "Troca de componente", "e"],
-  ["OS-0144", "Revisão de documentação", "c"],
-  ["OS-0145", "Inspeção pré-voo", "a"],
-  ["OS-0146", "Calibração de instrumento", "e"],
-  ["OS-0147", "Reparo estrutural", "c"],
+  { id: "OS-0142", t: "Inspeção de rotina", who: "Técnico A", c: "a", steps: ["Abrir ordem", "Separar checklist", "Inspecionar", "Registrar e assinar"] },
+  { id: "OS-0145", t: "Inspeção pré-voo", who: "Técnico B", c: "a", steps: ["Abrir ordem", "Inspeção externa", "Teste de sistemas", "Liberar"] },
+  { id: "OS-0143", t: "Troca de componente", who: "Técnico C", c: "e", steps: ["Abrir ordem", "Pedir peça", "Substituir", "Testar", "Registrar"] },
+  { id: "OS-0146", t: "Calibração de instrumento", who: "Técnico A", c: "e", steps: ["Abrir ordem", "Calibrar", "Conferir", "Registrar"] },
+  { id: "OS-0144", t: "Revisão de documentação", who: "Técnico B", c: "c", steps: ["Abrir ordem", "Revisar", "Arquivar"] },
 ];
-const AA_ST = { a: '<span class="chip w">Aberta</span>', e: '<span class="chip b">Em andamento</span>', c: '<span class="chip g">Concluída</span>' };
-function renderAA(f) {
-  $("#aa-list").innerHTML = AA.filter(o => f === "all" || o[2] === f)
-    .map(o => `<div class="os"><code>${o[0]}</code><span>${o[1]}</span>${AA_ST[o[2]]}</div>`).join("");
+function cardHTML(o) {
+  return `<li class="card" data-id="${o.id}" style="view-transition-name:${o.id.replace("-", "")}">
+    <button type="button" class="handle" aria-label="Arrastar ${o.id}">⋮⋮</button>
+    <button type="button" class="open"><code>${o.id}</code><div class="t">${o.t}</div><div class="muted" style="font-size:11px">${o.who}</div></button>
+    <div class="mv"><button type="button" data-d="-1" aria-label="Mover ${o.id} para a coluna anterior">◀</button><button type="button" data-d="1" aria-label="Mover ${o.id} para a próxima coluna">▶</button></div>
+  </li>`;
 }
-seg("#aa-seg", renderAA);
-renderAA("all");
+function renderAA() {
+  COLS.forEach(c => {
+    const col = $(`.col[data-col="${c}"]`);
+    $("ul", col).innerHTML = AA.filter(o => o.c === c).map(cardHTML).join("");
+    $(".n", col).textContent = AA.filter(o => o.c === c).length;
+  });
+  $$("#aa-board .card").forEach(card => {
+    const o = AA.find(x => x.id === card.dataset.id), i = COLS.indexOf(o.c);
+    $('[data-d="-1"]', card).hidden = i === 0;
+    $('[data-d="1"]', card).hidden = i === COLS.length - 1;
+  });
+}
+function moveOS(id, to, focusSel) {
+  const o = AA.find(x => x.id === id);
+  if (!o || o.c === to) return;
+  o.c = to;
+  const t = vt(() => renderAA());
+  const refocus = () => { const c = $(`#aa-board .card[data-id="${id}"]`); const f = focusSel && $(focusSel, c); (f && !f.hidden ? f : $(".handle", c)).focus({ preventScroll: true }); c.scrollIntoView({ block: "nearest", inline: "nearest" }); };
+  t && t.updateCallbackDone ? t.updateCallbackDone.then(refocus) : refocus();
+  announce(`${id} movida para ${COL_NAME[to]}`);
+  if (to === "c" && AA.every(x => x.c === "c")) toast("Todas as ordens concluídas ✓");
+}
+$("#aa-board").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const mv = e.target.closest(".mv button");
+  if (mv) {
+    const o = AA.find(x => x.id === card.dataset.id), d = +mv.dataset.d;
+    return moveOS(o.id, COLS[COLS.indexOf(o.c) + d], `[data-d="${d}"]`);
+  }
+  if (e.target.closest(".open")) openOS(card.dataset.id);
+});
+function openOS(id) {
+  const o = AA.find(x => x.id === id), dlg = $("#aa-dlg");
+  const doneN = o.c === "c" ? o.steps.length : o.c === "e" ? Math.ceil(o.steps.length / 2) : 1;
+  $("#aa-dlg-c").textContent = o.id + " · " + o.who;
+  $("#aa-dlg-t").textContent = o.t;
+  $("#aa-dlg-s").innerHTML = `<span class="chip ${o.c === "c" ? "g" : o.c === "e" ? "b" : "w"}">${COL_NAME[o.c]}</span>`;
+  $("#aa-dlg-l").innerHTML = o.steps.map((s, i) => `<li style="color:${i < doneN ? "var(--text)" : ""}">${i < doneN ? "✓ " : ""}${s}</li>`).join("");
+  dlg.showModal();
+}
 
-$$(".win").forEach(w => w.addEventListener("mousemove", e => {
+let drag = null;
+$("#aa-board").addEventListener("pointerdown", e => {
+  const h = e.target.closest(".handle");
+  if (!h || e.button !== 0 || drag) return;
+  const card = h.closest(".card");
+  try { h.setPointerCapture(e.pointerId); } catch {}
+  drag = { id: card.dataset.id, card, h, pid: e.pointerId, x: e.clientX, y: e.clientY, over: null };
+  card.classList.add("lift");
+  card.style.viewTransitionName = "none";
+  document.documentElement.classList.add("grabbing");
+});
+document.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  drag.card.style.translate = `${e.clientX - drag.x}px ${e.clientY - drag.y}px`;
+  const col = document.elementFromPoint(e.clientX, e.clientY)?.closest(".col");
+  if (col !== drag.over) {
+    drag.over?.removeAttribute("data-over");
+    drag.over = col;
+    col?.setAttribute("data-over", "");
+  }
+});
+function endDrag(commit) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  d.over?.removeAttribute("data-over");
+  d.card.classList.remove("lift");
+  d.card.style.translate = "";
+  d.card.style.viewTransitionName = "";
+  document.documentElement.classList.remove("grabbing");
+  if (commit && d.over) moveOS(d.id, d.over.dataset.col);
+  else if (!commit) announce("Movimento cancelado");
+}
+document.addEventListener("pointerup", e => { if (drag && e.pointerId === drag.pid) endDrag(true); });
+document.addEventListener("pointercancel", e => { if (drag && e.pointerId === drag.pid) endDrag(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drag) endDrag(false); });
+renderAA();
+
+$$(".win").forEach(w => w.addEventListener("pointermove", e => {
   const r = w.getBoundingClientRect();
   w.style.setProperty("--mx", e.clientX - r.left + "px");
   w.style.setProperty("--my", e.clientY - r.top + "px");
 }));
-
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); }
-}), { threshold: .12 });
-$$(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
