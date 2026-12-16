@@ -50,6 +50,7 @@
   .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
   .hero h1 { font-size: clamp(38px, 6vw, 68px); }
   .rot { color: var(--accent); display: inline-block; transition: opacity .3s, translate .3s; }
+  .hero .wrap > * { min-width: 0; }
   .rot.out { opacity: 0; translate: 0 .3em; }
   .hero p { margin-top: 22px; font-size: 19px; color: var(--muted); max-width: 52ch; }
   .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
@@ -224,6 +225,97 @@
     .col ul { min-height: 52px; }
     .kv { grid-template-columns: 1fr 1fr; }
   }
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .045; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  nav { animation: navIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes navIn { from { translate: 0 -100%; opacity: 0; } }
+
+  .hero { position: relative; overflow: clip; isolation: isolate; }
+  .hero > .wrap { position: relative; z-index: 1; }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 40%, transparent 100%); }
+  .aurora { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .28; }
+  .aurora i:nth-child(1) { background: var(--accent); top: -22vmax; left: -12vmax; animation: drift1 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(2) { background: var(--accent-2); bottom: -28vmax; right: -14vmax; opacity: .18; animation: drift2 26s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { translate: 18vmax 10vmax; scale: 1.15; } }
+  @keyframes drift2 { to { translate: -16vmax -8vmax; scale: .9; } }
+
+  .hero h1 .w { display: inline-block; animation: wordIn .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.15s + var(--sibling-index, 1) * 70ms); }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .hero h1 .w { animation-delay: calc(.15s + sibling-index() * 70ms); }
+  }
+  @keyframes wordIn { from { opacity: 0; translate: 0 .55em; filter: blur(10px); } }
+  .hero p { animation: fadeUp .9s .85s cubic-bezier(.2,.8,.2,1) both; }
+  .hero .cta { animation: fadeUp .9s 1s cubic-bezier(.2,.8,.2,1) both; }
+  .photo { animation: photoIn 1.2s .2s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fadeUp { from { opacity: 0; translate: 0 22px; } }
+  @keyframes photoIn { from { opacity: 0; scale: .85; filter: blur(12px); } }
+
+  .photo { perspective: 900px; }
+  .photo::before { inset: -10px; border-radius: 36px; opacity: 1; background: conic-gradient(from var(--ang), var(--accent), var(--accent-2), transparent 40%, transparent 60%, var(--accent)); animation: spin 6s linear infinite; }
+  .photo::after { content: ""; position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, rgba(37,128,255,.35), transparent 65%); z-index: -1; filter: blur(20px); animation: pulse 5s ease-in-out infinite; }
+  .photo:hover::before { inset: -10px; }
+  .ph3d { position: relative; z-index: 1; width: 100%; height: 100%; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .25s ease-out; border-radius: 28px; }
+  .ph3d img { display: block; }
+  .photo:hover img { transform: none; }
+  .glare { position: absolute; inset: 0; z-index: 2; border-radius: 28px; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.28), transparent 50%); opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; }
+  .photo:hover .glare { opacity: 1; }
+  @keyframes spin { to { --ang: 360deg; } }
+  @keyframes pulse { 50% { scale: 1.12; opacity: .7; } }
+
+  .btn { position: relative; overflow: hidden; translate: var(--tx, 0) var(--ty, 0); transition: transform .15s, border-color .2s, background .2s, translate .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.4) 50%, transparent 65%); translate: -130% 0; transition: translate .7s ease; pointer-events: none; }
+  .btn:hover::after { translate: 130% 0; }
+  .btn.wa:hover { box-shadow: 0 10px 30px -8px rgba(37,211,102,.6); }
+  .btn.dc:hover { box-shadow: 0 10px 30px -8px rgba(88,101,242,.7); }
+
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 22px 0; background: linear-gradient(180deg, rgba(37,128,255,.04), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .marquee .mt { display: flex; width: max-content; animation: marq 32s linear infinite; }
+  .marquee:hover .mt { animation-play-state: paused; }
+  .marquee span { font: 700 clamp(26px, 4vw, 44px)/1 "Space Grotesk", sans-serif; letter-spacing: -.02em; padding-right: .6em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px #46598a; }
+  .marquee span:nth-child(4n+1) { color: var(--text); -webkit-text-stroke: 0; }
+  .marquee span b { color: var(--accent); -webkit-text-stroke: 0; padding-left: .6em; }
+  @keyframes marq { to { translate: -50% 0; } }
+  #trabalhos { border-top: 0; }
+
+  .win { isolation: isolate; }
+  .win::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 3; pointer-events: none; background: conic-gradient(from var(--ang), transparent 0 65%, var(--accent-2) 78%, var(--accent) 88%, transparent 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spin 7s linear infinite; }
+  .pane { perspective: 1400px; }
+
+  .skills div { position: relative; overflow: hidden; }
+  .skills div::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(220px circle at var(--mx, -999px) var(--my, -999px), rgba(37,128,255,.22), transparent 60%); opacity: 0; transition: opacity .3s; }
+  .skills div:hover::before { opacity: 1; }
+
+  .contact { position: relative; overflow: clip; }
+  .contact::before { content: ""; position: absolute; left: 50%; top: 50%; width: 620px; height: 620px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(37,128,255,.22), transparent 62%); animation: pulse 6s ease-in-out infinite; z-index: -1; }
+  .contact { isolation: isolate; }
+  .contact h2 { background: linear-gradient(100deg, var(--text) 0 38%, var(--accent-2) 48%, var(--accent) 52%, var(--text) 62% 100%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 6s ease-in-out infinite; }
+  @keyframes sweep { 0%, 15% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+
+  @supports (position-anchor: --active) {
+    .tabs { position: relative; }
+    .tabs [aria-selected="true"] { anchor-name: --active; }
+    .tabs [aria-selected="true"]::after { content: none; }
+    .tabs::before { content: ""; position: absolute; position-anchor: --active; inset-block-start: calc(anchor(self-end) - 3px); inset-inline-start: calc(anchor(self-start) + 10px); inset-inline-end: calc(anchor(self-end) + 10px); block-size: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px var(--accent); }
+    @media (prefers-reduced-motion: no-preference) { .tabs::before { transition: inset .45s cubic-bezier(.2,.8,.2,1); } }
+    @media (forced-colors: active) { .tabs::before { background: CanvasText; } }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .head h2 { animation: wipe linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+    .pane .win { animation: tiltIn linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .ba div { animation: slideIn linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+    .skills div { animation: slideIn linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  }
+  @keyframes wipe { from { clip-path: inset(0 100% 0 0); translate: -20px 0; } to { clip-path: inset(0 0 0 0); } }
+  @keyframes tiltIn { from { transform: rotateX(18deg) scale(.92); opacity: .25; } }
+  @keyframes slideIn { from { opacity: 0; translate: -28px 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    nav, .hero h1 .w, .hero p, .hero .cta, .photo, .photo::before, .photo::after, .aurora i, .marquee .mt, .win::before, .contact::before, .contact h2, .head h2, .pane .win, .ba div, .skills div { animation: none !important; }
+    .btn, .ph3d { translate: none !important; transform: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -242,18 +334,22 @@
 </nav>
 
 <header class="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
     <div>
-      <h1>Oi, eu sou o Vinicius. Faço sistemas para <span class="rot" id="rot">fábricas</span>.</h1>
+      <h1>Oi, eu sou o Vinicius. Faço sistemas para <span class="rot" id="rot">fábricas.</span></h1>
       <p>Sistemas internos e automações sob medida: o que hoje é planilha, papel ou lembrete de cabeça vira uma tela simples que a equipe usa todo dia.</p>
       <div class="cta">
         <a class="btn wa wa-link" href="https://wa.me/5511947896428" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
         <button type="button" class="btn dc copy-dc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.3 15.3 0 0 0-4.6 0L9.9 4a16.5 16.5 0 0 0-4.1 1.3C3.2 9.2 2.5 13 2.8 16.7a16.7 16.7 0 0 0 5 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9 11.9 0 0 0 10.2 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM9.1 14.4c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm5.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>Discord: zakivinico</button>
       </div>
     </div>
-    <div class="photo"><img src="foto.png" alt="Foto de Vinicius Belson"></div>
+    <div class="photo"><div class="ph3d"><img src="foto.png" alt="Foto de Vinicius Belson"><span class="glare"></span></div></div>
   </div>
 </header>
+
+<div class="marquee" aria-hidden="true"><div class="mt"><span>Sistemas internos</span><span><b>✦</b></span><span>Automação</span><span><b>✦</b></span><span>E-commerce</span><span><b>✦</b></span><span>Design</span><span><b>✦</b></span><span>IA</span><span><b>✦</b></span><span>Sistemas internos</span><span><b>✦</b></span><span>Automação</span><span><b>✦</b></span><span>E-commerce</span><span><b>✦</b></span><span>Design</span><span><b>✦</b></span><span>IA</span><span><b>✦</b></span></div></div>
 
 <section id="trabalhos">
   <div class="wrap">
@@ -433,7 +529,7 @@ $$(".copy-dc").forEach(b => b.addEventListener("click", async () => {
   catch { toast("Discord: " + DISCORD); }
 }));
 
-const words = ["fábricas", "escritórios de contabilidade", "empresas de aviação"];
+const words = ["fábricas.", "escritórios de contabilidade.", "empresas de aviação."];
 if (!reduced) {
   let wi = 0;
   const rot = $("#rot");
@@ -673,6 +769,109 @@ $$(".win").forEach(w => w.addEventListener("pointermove", e => {
   const r = w.getBoundingClientRect();
   w.style.setProperty("--mx", e.clientX - r.left + "px");
   w.style.setProperty("--my", e.clientY - r.top + "px");
+}));
+const fine = matchMedia("(pointer: fine)").matches;
+
+(() => {
+  const h1 = $(".hero h1");
+  const parts = [];
+  [...h1.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        parts.push(/^\s+$/.test(t) ? document.createTextNode(t) : Object.assign(document.createElement("span"), { className: "w", textContent: t }));
+      });
+    } else {
+      const w = document.createElement("span");
+      w.className = "w";
+      w.append(n);
+      parts.push(w);
+    }
+  });
+  h1.replaceChildren(...parts);
+  if (!CSS.supports("animation-delay: calc(sibling-index() * 0.1s)")) {
+    $$(".w", h1).forEach((el, i) => el.style.setProperty("--sibling-index", i + 1));
+  }
+})();
+
+(() => {
+  const cv = $("#fx"), ctx = cv.getContext("2d"), hero = $(".hero");
+  let W = 0, H = 0, pts = [], mx = -9999, my = -9999, ripples = [], running = false, raf = 0, last = 0;
+  function setup() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const gap = W < 640 ? 30 : 26;
+    pts = [];
+    for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) pts.push({ x, y, ox: 0, oy: 0, vx: 0, vy: 0 });
+  }
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+    const maxR = Math.hypot(W, H);
+    ripples.forEach(r => r.r += 7);
+    ripples = ripples.filter(r => r.r < maxR);
+    for (const p of pts) {
+      let glow = 0;
+      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1;
+      if (d < 170) { const f = 1 - d / 170; glow = f; p.vx += dx / d * f * 1.8; p.vy += dy / d * f * 1.8; }
+      for (const r of ripples) {
+        const rx = p.x - r.x, ry = p.y - r.y, rd = Math.hypot(rx, ry) || 1, k = Math.abs(rd - r.r);
+        if (k < 46) { const s = (1 - k / 46) * (1 - r.r / maxR); if (s > glow) glow = s; p.vx += rx / rd * s * 1.4; p.vy += ry / rd * s * 1.4; }
+      }
+      p.vx = (p.vx - p.ox * .08) * .82; p.vy = (p.vy - p.oy * .08) * .82;
+      p.ox += p.vx; p.oy += p.vy;
+      const wv = (Math.sin(p.x * .011 + t * .0011) + Math.cos(p.y * .014 - t * .0009)) * .25 + .5;
+      const a = .07 + wv * .14 + glow * .8, size = .9 + wv * .7 + glow * 2.2;
+      ctx.fillStyle = glow > .04 ? `rgba(0,200,255,${a})` : `rgba(120,160,235,${a})`;
+      ctx.beginPath(); ctx.arc(p.x + p.ox, p.y + p.oy, size, 0, 6.2832); ctx.fill();
+    }
+  }
+  function loop(t) {
+    if (!running) return;
+    if (t - last > 4200) { last = t; ripples.push({ x: Math.random() * W, y: Math.random() * H, r: 0 }); }
+    draw(t);
+    raf = requestAnimationFrame(loop);
+  }
+  function start() { if (running || reduced) return; running = true; raf = requestAnimationFrame(loop); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+  setup();
+  if (reduced) { draw(0); return; }
+  new ResizeObserver(() => { setup(); if (!running) draw(0); }).observe(cv);
+  new IntersectionObserver(([e]) => e.isIntersecting ? start() : stop()).observe(hero);
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  hero.addEventListener("pointermove", e => { [mx, my] = pos(e); });
+  hero.addEventListener("pointerleave", () => { mx = my = -9999; });
+  hero.addEventListener("pointerdown", e => { const [x, y] = pos(e); ripples.push({ x, y, r: 0 }); });
+  setTimeout(() => ripples.push({ x: W * .3, y: H * .45, r: 0 }), 900);
+})();
+
+if (fine && !reduced) {
+  const ph = $(".photo");
+  ph.addEventListener("pointermove", e => {
+    const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    ph.style.setProperty("--rx", -y * 16 + "deg");
+    ph.style.setProperty("--ry", x * 16 + "deg");
+    ph.style.setProperty("--gx", (x + .5) * 100 + "%");
+    ph.style.setProperty("--gy", (y + .5) * 100 + "%");
+  });
+  ph.addEventListener("pointerleave", () => { ph.style.setProperty("--rx", "0deg"); ph.style.setProperty("--ry", "0deg"); });
+
+  $$(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty("--tx", (e.clientX - r.left - r.width / 2) * .22 + "px");
+      b.style.setProperty("--ty", (e.clientY - r.top - r.height / 2) * .35 + "px");
+    });
+    b.addEventListener("pointerleave", () => { b.style.setProperty("--tx", "0px"); b.style.setProperty("--ty", "0px"); });
+  });
+}
+
+$$(".skills div").forEach(el => el.addEventListener("pointermove", e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", e.clientX - r.left + "px");
+  el.style.setProperty("--my", e.clientY - r.top + "px");
 }));
 </script>
 </body>
