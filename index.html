@@ -8,16 +8,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d0f12'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23c6f36b'>VB</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f1420'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%232580ff'>VB</text></svg>">
 <style>
   :root {
-    --bg: #0b0d10;
-    --bg-2: #12151a;
-    --line: #22272f;
-    --text: #e9ecef;
-    --muted: #8b939e;
-    --accent: #c6f36b;
-    --accent-dim: rgba(198, 243, 107, .12);
+    --bg: #0f1420;
+    --bg-2: #161e2e;
+    --bg-3: #1f293e;
+    --line: #2e3c58;
+    --text: #eaf0fa;
+    --muted: #8c9cb8;
+    --accent: #2580ff;
+    --accent-2: #00c8ff;
+    --accent-dim: rgba(37, 128, 255, .14);
+    --good: #50d28c;
+    --warn: #ffb040;
+    --bad: #ff5c6e;
     --radius: 16px;
     --max: 1120px;
   }
@@ -36,7 +41,7 @@
   /* nav */
   nav {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 13, 16, .78);
+    background: rgba(15, 20, 32, .8);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
@@ -50,7 +55,7 @@
   .hero { padding: 120px 0 96px; position: relative; overflow: hidden; }
   .hero::before {
     content: ""; position: absolute; inset: -40% -10% auto auto; width: 640px; height: 640px;
-    background: radial-gradient(circle, rgba(198,243,107,.16), transparent 65%);
+    background: radial-gradient(circle, rgba(37,128,255,.22), rgba(0,200,255,.06) 45%, transparent 68%);
     pointer-events: none;
   }
   .eyebrow {
@@ -61,7 +66,7 @@
   }
   .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
   .hero h1 { font-size: clamp(44px, 8vw, 92px); font-weight: 700; max-width: 14ch; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { margin-top: 28px; max-width: 58ch; font-size: 19px; color: var(--muted); }
   .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
   .btn {
@@ -70,7 +75,7 @@
     border: 1px solid var(--line); transition: .2s;
   }
   .btn:hover { border-color: var(--muted); }
-  .btn.primary { background: var(--accent); color: #0b0d10; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn.primary:hover { filter: brightness(1.08); }
 
   /* sections */
@@ -86,7 +91,7 @@
     background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 28px; transition: border-color .2s, transform .2s;
   }
-  .card:hover { border-color: #3a414c; transform: translateY(-3px); }
+  .card:hover { border-color: #46598a; transform: translateY(-3px); }
   .icon {
     width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
     background: var(--accent-dim); color: var(--accent); margin-bottom: 22px;
@@ -108,7 +113,7 @@
   .meta { display: flex; gap: 16px; margin-top: 20px; font-size: 13px; color: var(--muted); }
   .meta .lang::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 7px; }
   .status { color: var(--muted); grid-column: 1 / -1; padding: 40px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
-  .status a { color: var(--accent); }
+  .status a { color: var(--accent-2); }
 
   /* about */
   .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
@@ -129,12 +134,84 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
+  /* telas (mockups com dados fictícios) */
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .shot figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+  .shot figcaption b { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-size: 17px; }
+  .shot figcaption span { font-size: 12px; color: var(--muted); }
+  .win { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(0,0,0,.8); font-size: 12px; aspect-ratio: 16 / 10.5; display: flex; flex-direction: column; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--bg-3); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a4a6b; }
+  .bar em { font-style: normal; margin-left: 8px; }
+  .bar .demo { margin-left: auto; color: var(--accent-2); border: 1px solid rgba(0,200,255,.35); border-radius: 999px; padding: 1px 8px; font-size: 10px; }
+  .body { flex: 1; padding: 14px; display: grid; gap: 10px; min-height: 0; }
+  .muted { color: var(--muted); }
+  .tile { background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+
+  /* 1 dashboard */
+  .dash { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr auto; }
+  .kpi small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi strong { font-family: "Space Grotesk", sans-serif; font-size: 18px; }
+  .kpi .up { color: var(--good); font-size: 10px; margin-left: 4px; }
+  .chart { grid-column: 1 / -1; display: flex; align-items: end; gap: 6px; padding: 12px; }
+  .chart div { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--accent-2), var(--accent)); opacity: .9; }
+  .chart div:nth-child(odd) { opacity: .55; }
+  .rows { grid-column: 1 / -1; display: grid; gap: 6px; }
+  .row { display: grid; grid-template-columns: 70px 1fr 40px; align-items: center; gap: 10px; }
+  .track { height: 6px; border-radius: 9px; background: var(--bg-3); overflow: hidden; }
+  .track b { display: block; height: 100%; background: var(--accent); border-radius: 9px; }
+
+  /* 2 utilitário */
+  .util { grid-template-columns: 1.4fr 1fr; }
+  .cmd { display: flex; flex-direction: column; gap: 6px; }
+  .search { display: flex; gap: 8px; align-items: center; padding: 9px 12px; border: 1px solid var(--accent); border-radius: 9px; background: var(--bg); box-shadow: 0 0 0 3px var(--accent-dim); }
+  .search .caret { width: 1px; height: 13px; background: var(--accent-2); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 8px; }
+  .item.sel { background: var(--accent-dim); border-left: 3px solid var(--accent); }
+  kbd { font: 10px Inter, sans-serif; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  .side { display: flex; flex-direction: column; gap: 8px; }
+  .gauge small { color: var(--muted); font-size: 10px; display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .toggle { display: flex; justify-content: space-between; align-items: center; }
+  .sw { width: 28px; height: 16px; border-radius: 9px; background: var(--accent); position: relative; }
+  .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+  .sw.off { background: var(--bg); border: 1px solid var(--line); }
+  .sw.off::after { left: 2px; right: auto; top: 1px; background: var(--muted); }
+
+  /* 3 IA */
+  .chat { grid-template-rows: 1fr auto; }
+  .msgs { display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+  .msg { max-width: 82%; padding: 8px 11px; border-radius: 12px; line-height: 1.5; }
+  .msg.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.ai { background: var(--bg-3); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.ai ul { margin: 4px 0 0 14px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chips span { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chips .ok { color: var(--good); border-color: rgba(80,210,140,.4); }
+  .input { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+  .send { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; color: #fff; }
+
+  /* 4 design */
+  .design { grid-template-columns: 1fr 1fr; align-items: center; background: radial-gradient(circle at 30% 40%, rgba(37,128,255,.18), transparent 60%); }
+  .product { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .pimg { aspect-ratio: 1.25; display: grid; place-items: center; background: linear-gradient(135deg, #1b2a4a, #0d1a33); position: relative; }
+  .box3d { width: 46%; aspect-ratio: 1; border-radius: 8px; background: linear-gradient(135deg, var(--accent-2), var(--accent)); transform: rotate(-8deg); box-shadow: 10px 14px 0 -2px rgba(0,0,0,.35); }
+  .badge { position: absolute; top: 8px; left: 8px; background: var(--good); color: #0f1420; font-weight: 600; font-size: 9px; padding: 2px 7px; border-radius: 999px; }
+  .pinfo { padding: 9px 11px; }
+  .pinfo .price { font-family: "Space Grotesk", sans-serif; font-size: 16px; color: var(--accent-2); }
+  .stars { color: var(--warn); font-size: 10px; }
+  .swatches { display: grid; gap: 8px; }
+  .sw-row { display: flex; gap: 6px; }
+  .sw-row i { flex: 1; height: 26px; border-radius: 7px; }
+  .type-spec { font-family: "Space Grotesk", sans-serif; font-size: 30px; line-height: 1; }
+
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.on { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 
   @media (max-width: 960px) {
     .areas { grid-template-columns: repeat(2, 1fr); }
+    .shots { grid-template-columns: 1fr; }
     .projects { grid-template-columns: repeat(2, 1fr); }
     .about { grid-template-columns: 1fr; gap: 40px; }
   }
@@ -142,6 +219,10 @@
     nav ul { display: none; }
     .areas, .projects { grid-template-columns: 1fr; }
     .hero { padding: 80px 0 64px; }
+    .win { aspect-ratio: auto; font-size: 11px; }
+    .util, .design { grid-template-columns: 1fr; }
+    .dash { grid-template-columns: 1fr 1fr; }
+    .chart { min-height: 110px; }
     section { padding: 72px 0; }
   }
 </style>
@@ -153,6 +234,7 @@
     <a class="logo" href="#">Vinicius<span>.</span></a>
     <ul>
       <li><a href="#areas">Áreas</a></li>
+      <li><a href="#telas">Telas</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
@@ -207,10 +289,105 @@
   </div>
 </section>
 
+<section id="telas">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="num">02 — Telas</div><h2>Exemplos de interface</h2></div>
+      <p>Telas ilustrativas do tipo de coisa que eu construo. Todos os nomes e números são fictícios.</p>
+    </div>
+    <div class="shots">
+
+      <figure class="shot reveal">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><em>Painel de vendas</em><span class="demo">dados fictícios</span></div>
+          <div class="body dash">
+            <div class="tile kpi"><small>Pedidos</small><strong>1.248</strong><span class="up">▲ 12%</span></div>
+            <div class="tile kpi"><small>Faturamento</small><strong>R$ 84,3 mil</strong></div>
+            <div class="tile kpi"><small>Ticket médio</small><strong>R$ 67,62</strong></div>
+            <div class="tile chart">
+              <div style="height:38%"></div><div style="height:52%"></div><div style="height:45%"></div><div style="height:63%"></div><div style="height:58%"></div><div style="height:74%"></div><div style="height:66%"></div><div style="height:82%"></div><div style="height:71%"></div><div style="height:90%"></div><div style="height:79%"></div><div style="height:96%"></div>
+            </div>
+            <div class="rows">
+              <div class="row"><span>Loja A</span><div class="track"><b style="width:62%"></b></div><span class="muted">62%</span></div>
+              <div class="row"><span>Loja B</span><div class="track"><b style="width:27%"></b></div><span class="muted">27%</span></div>
+              <div class="row"><span>Loja C</span><div class="track"><b style="width:11%"></b></div><span class="muted">11%</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Dashboard de e-commerce</b><span>Negócios · Dados</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><em>Utilitário desktop</em><span class="demo">exemplo</span></div>
+          <div class="body util">
+            <div class="cmd">
+              <div class="search"><span class="muted">⌕</span><span>abrir rel</span><span class="caret"></span></div>
+              <div class="item sel"><span>Abrir relatório semanal</span><kbd>Enter</kbd></div>
+              <div class="item"><span>Renomear fotos em lote</span><kbd>Ctrl R</kbd></div>
+              <div class="item"><span>Converter imagens para WebP</span><kbd>Ctrl W</kbd></div>
+              <div class="item"><span>Novo lembrete</span><kbd>Ctrl L</kbd></div>
+              <div class="item"><span>Histórico da área de transferência</span><kbd>Ctrl V</kbd></div>
+            </div>
+            <div class="side">
+              <div class="tile gauge"><small><span>CPU</span><span>34%</span></small><div class="track"><b style="width:34%"></b></div></div>
+              <div class="tile gauge"><small><span>Memória</span><span>58%</span></small><div class="track"><b style="width:58%;background:var(--accent-2)"></b></div></div>
+              <div class="tile toggle"><span>Modo foco</span><span class="sw"></span></div>
+              <div class="tile toggle"><span>Lembretes</span><span class="sw off"></span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Barra de comandos e atalhos</b><span>Desenvolvimento · Produtividade</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><em>Assistente</em><span class="demo">conversa fictícia</span></div>
+          <div class="body chat">
+            <div class="msgs">
+              <div class="msg me">Resume os pedidos de hoje e avisa o que está atrasado.</div>
+              <div class="msg ai">Hoje entraram <b>42 pedidos</b>. Três estão atrasados:
+                <ul><li>#1027: aguardando estoque</li><li>#1031: endereço incompleto</li><li>#1040: pagamento pendente</li></ul>
+                <div class="chips"><span class="ok">✓ planilha atualizada</span><span>mensagem pronta para o cliente</span></div>
+              </div>
+            </div>
+            <div class="input"><span>Pergunte algo…</span><span class="send">↑</span></div>
+          </div>
+        </div>
+        <figcaption><b>Agente para a operação</b><span>Automação · IA</span></figcaption>
+      </figure>
+
+      <figure class="shot reveal">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><em>Peça de anúncio</em><span class="demo">produto fictício</span></div>
+          <div class="body design">
+            <div class="product">
+              <div class="pimg"><span class="badge">FRETE GRÁTIS</span><div class="box3d"></div></div>
+              <div class="pinfo">
+                <div>Produto Exemplo · kit com 10</div>
+                <div class="stars">★★★★★ <span class="muted">(128)</span></div>
+                <div class="price">R$ 49,90</div>
+              </div>
+            </div>
+            <div class="swatches">
+              <div class="type-spec">Aa</div>
+              <span class="muted">Space Grotesk / Inter</span>
+              <div class="sw-row"><i style="background:#2580ff"></i><i style="background:#00c8ff"></i><i style="background:#1f293e"></i><i style="background:#eaf0fa"></i></div>
+              <div class="tile"><b>Guia da marca</b><div class="muted">cores, tipografia e fotos</div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Card de produto e identidade</b><span>Design · Criativo</span></figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
 <section id="projetos">
   <div class="wrap">
     <div class="head reveal">
-      <div><div class="num">02 — Projetos</div><h2>Trabalhos recentes</h2></div>
+      <div><div class="num">03 — Projetos</div><h2>Trabalhos recentes</h2></div>
       <p>Repositórios públicos, atualizados automaticamente a partir do meu GitHub.</p>
     </div>
     <div class="projects" id="repos">
@@ -222,7 +399,7 @@
 <section id="sobre">
   <div class="wrap about">
     <div class="reveal">
-      <div class="head" style="margin-bottom:28px"><div><div class="num">03 — Sobre</div><h2>Sobre mim</h2></div></div>
+      <div class="head" style="margin-bottom:28px"><div><div class="num">04 — Sobre</div><h2>Sobre mim</h2></div></div>
       <p>Sou o Vinicius. Transito entre tecnologia e negócio: escrevo código, acompanho a operação de vendas e cuido de como a marca aparece para o cliente.</p>
       <p>Gosto de transformar tarefas manuais em sistemas e de usar IA onde ela realmente economiza tempo.</p>
     </div>
@@ -237,7 +414,7 @@
 
 <section id="contato" class="contact">
   <div class="wrap reveal">
-    <div class="head" style="justify-content:center;margin-bottom:12px"><div class="num">04 — Contato</div></div>
+    <div class="head" style="justify-content:center;margin-bottom:12px"><div class="num">05 — Contato</div></div>
     <h2>Tem um projeto em mente? Vamos conversar.</h2>
     <p>Desenvolvimento, e-commerce, design ou automação: me chame pelo GitHub.</p>
     <div class="cta">
