@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vinicius Belson</title>
+<meta name="description" content="Founder de e-commerce. Sistemas e automações para empresas. Trabalhos para Nova Aliança Embalagens, Newcont e Alfa Aeronáutica.">
+<meta property="og:title" content="Vinicius Belson">
+<meta property="og:description" content="Founder. Produto e tecnologia.">
+<meta property="og:image" content="https://zakivinico.github.io/capa-founder.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/foto-perfil.jpg">
+<script>try { if (localStorage.luz === "1") document.documentElement.classList.add("claro"); } catch {}</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --fundo: #070b14; --bg: #0b111e; --bg-2: #111929; --bg-3: #1a2439; --line: #2b3956;
+    --text: #eaf0fa; --muted: #9aaac8;
+    --accent: #2580ff; --accent-2: #5fa8ff; --accent-dim: rgba(37,128,255,.14);
+    --good: #50d28c; --warn: #ffb040; --bad: #ff7282; --pontos: #46587f;
+  }
+  .claro {
+    color-scheme: light;
+    --fundo: #edf3ff; --bg: #f4f8ff; --bg-2: #fff; --bg-3: #e6efff; --line: #bfd0ee;
+    --text: #0a1326; --muted: #485879;
+    --accent: #1768e0; --accent-2: #1259c4; --accent-dim: rgba(23,104,224,.1);
+    --good: #13713f; --warn: #8a5200; --bad: #bd2438; --pontos: #8da4cf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 40px; background: var(--fundo); }
+  body { color: var(--text); font: 400 17px/1.6 Inter, system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; border-radius: 4px; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.05; letter-spacing: -.035em; }
+  .muted { color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #malha { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+  .lado { position: fixed; inset: 0 auto 0 0; width: 216px; padding: 40px 0 36px 40px; display: flex; flex-direction: column; justify-content: space-between; font: 500 16px/1.3 "Space Grotesk", sans-serif; z-index: 5; }
+  .lado ol { list-style: none; display: grid; gap: 4px; }
+  .lado ol a { display: flex; gap: 12px; padding: 6px 0; color: var(--muted); transition: color .2s, translate .25s; }
+  .lado ol a i { font-style: normal; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+  .lado ol a:hover { color: var(--text); }
+  .lado ol [aria-current] { color: var(--text); font-weight: 700; translate: 8px 0; }
+  .ajustes { display: grid; gap: 4px; justify-items: start; color: var(--muted); }
+  .ajustes button { padding: 5px 0; }
+  .ajustes button:hover { color: var(--text); }
+  .idioma { display: flex; gap: 12px; }
+  .idioma [aria-pressed="true"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -2px 0 var(--accent); }
+  #menu { display: none; }
+
+  .tudo { width: min(880px, 100% - 296px); margin-left: max(256px, calc(50% - 440px)); }
+  header { padding: 72px 0 30px; text-align: center; }
+  .foto { display: inline-block; border-radius: 50%; width: 184px; height: 184px; position: relative; }
+  .foto img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; transition: scale .35s cubic-bezier(.3,1.5,.5,1); }
+  .foto:hover img { scale: 1.03; }
+  .foto:active img { scale: .95; }
+  h1 { font-size: clamp(50px, 8.2vw, 104px); line-height: .95; letter-spacing: -.055em; margin-top: 28px; }
+  #cargo { margin-top: 18px; font: 500 20px/1.4 "Space Grotesk", sans-serif; color: var(--muted); min-height: 1.4em; }
+  #cargo.fala { color: var(--accent-2); animation: surge .3s ease; }
+  @keyframes surge { from { opacity: 0; translate: 0 8px; } }
+
+  section { padding: 66px 0 0; }
+  section h2 { font-size: clamp(32px, 4.4vw, 44px); margin-bottom: 20px; }
+  section h2 i { font-style: normal; color: var(--accent-2); font-weight: 500; margin-right: .3em; }
+  .li, summary { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 13px 0; font: 500 22px/1.35 "Space Grotesk", sans-serif; text-align: left; cursor: pointer; }
+  div.li { cursor: default; }
+  .li u, summary u { flex: 1; height: 3px; min-width: 24px; text-decoration: none; align-self: center; background: radial-gradient(circle, var(--pontos) 1.3px, transparent 1.6px) 0 50% / 9px 3px repeat-x; transition: background-position .6s cubic-bezier(.2,.8,.2,1); translate: 0 4px; }
+  .li span:last-child, summary span:last-child { color: var(--muted); font-size: 18px; text-align: right; }
+  .li b, summary b { font-weight: 700; transition: color .2s; }
+  :is(a, button).li:hover b, summary:hover b, details[open] summary b { color: var(--accent-2); }
+  :is(a, button).li:hover u, summary:hover u { background-position: 54px 50%; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary b { font-size: clamp(27px, 3.6vw, 36px); letter-spacing: -.03em; }
+  summary::before { content: ""; flex: none; width: 13px; height: 13px; align-self: center; background: linear-gradient(currentColor 0 0) 50% / 100% 2.5px no-repeat, linear-gradient(currentColor 0 0) 50% / 2.5px 100% no-repeat; color: var(--accent-2); transition: rotate .3s; }
+  details[open] summary::before { rotate: 45deg; }
+  details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+  details:not([open])::details-content { block-size: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content { transition: block-size, content-visibility; transition-duration: .45s; transition-timing-function: cubic-bezier(.2,.8,.2,1); transition-behavior: allow-discrete; }
+  }
+  .pane { display: grid; gap: 24px; padding: 14px 0 44px; }
+
+  .info .kind { font-size: 13px; color: var(--accent-2); font-weight: 500; }
+  .info h3 { font-size: 30px; margin: 6px 0 0; }
+  .ba { display: grid; gap: 10px; }
+  .ba div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg-2); }
+  .ba b { font-size: 12px;  }
+  .ba .before b { color: var(--bad); }
+  .ba .after b { color: var(--good); }
+  .ba p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+
+  .win { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 13px; position: relative; box-shadow: 0 30px 60px -35px rgba(0,0,0,.9); }
+  .win::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(380px circle at var(--mx, -999px) var(--my, -999px), rgba(37,128,255,.09), transparent 60%); }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--bg-3); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a4a6b; }
+  .bar em { font-style: normal; margin-left: 8px; }
+  .bar .demo { white-space: nowrap; margin-left: auto; color: var(--accent-2); border: 1px solid rgba(0,200,255,.35); border-radius: 999px; padding: 1px 9px; font-size: 11px; }
+  .body { padding: 16px; display: grid; gap: 14px; }
+  .hint { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--accent-2); background: rgba(0,200,255,.07); border: 1px dashed rgba(0,200,255,.35); border-radius: 9px; padding: 7px 10px; }
+  .tile { background: var(--bg-3); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+  .chip.g { color: var(--good); border-color: rgba(80,210,140,.4); }
+  .chip.w { color: var(--warn); border-color: rgba(255,176,64,.4); }
+  .chip.b { color: var(--accent-2); border-color: rgba(0,200,255,.4); }
+  .chip.r { color: var(--bad); border-color: rgba(255,92,110,.4); }
+  .chip.m { color: var(--muted); border-color: var(--line); }
+  .track { height: 8px; border-radius: 9px; background: var(--bg); overflow: hidden; }
+  .track b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 9px; transition: width .6s ease; }
+  .track b.red { background: var(--bad); }
+  .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ctrl button { padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-3); font-size: 13px; transition: .15s; }
+  .ctrl button:hover:not(:disabled) { border-color: var(--accent); }
+  .ctrl button:disabled { opacity: .4; cursor: default; }
+  .ctrl button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .seg { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button { padding: 5px 12px; border-radius: 7px; color: var(--muted); font-size: 12px; }
+  .seg button[aria-pressed="true"] { background: var(--bg-3); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; list-style: none; }
+  .steps button { width: 100%; text-align: left; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 12px; line-height: 1.3; transition: .2s; }
+  .steps b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 11px; color: var(--muted); }
+  .steps .done button { color: var(--text); border-color: rgba(80,210,140,.35); }
+  .steps .done b { color: var(--good); }
+  .steps [aria-current="step"] { color: var(--text); border-color: var(--accent); background: var(--accent-dim); }
+  .steps [aria-current="step"] b { color: var(--accent-2); }
+  .stage { min-height: 214px; display: grid; gap: 10px; align-content: start; view-transition-name: stage; }
+  .stage h4 { font: 600 15px Inter, sans-serif; }
+  .stage .why { color: var(--muted); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .row + .row { margin-top: 8px; }
+  .kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kv div small { display: block; color: var(--muted); font-size: 11px; }
+  .kv div strong { font-family: "Space Grotesk", sans-serif; font-size: 17px; }
+  .label { display: grid; grid-template-columns: 1fr auto; gap: 10px; background: #f4f6fb; color: #0f1420; border-radius: 10px; padding: 12px; font-size: 12px; }
+  .label .bars { grid-column: 1 / -1; height: 34px; background: repeating-linear-gradient(90deg, #0f1420 0 2px, transparent 2px 4px, #0f1420 4px 5px, transparent 5px 8px, #0f1420 8px 11px, transparent 11px 13px); }
+  .log { font: 12px "Space Grotesk", monospace; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 3px; max-height: 84px; overflow: auto; }
+  .log span:last-child { color: var(--text); }
+
+  .day { display: grid; gap: 6px; }
+  .day label { display: flex; justify-content: space-between; font-size: 13px; }
+  .day strong { color: var(--accent-2); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .sum { display: flex; gap: 8px; flex-wrap: wrap; }
+  .checks { display: grid; gap: 6px; }
+  .check { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-3); text-align: left; width: 100%; transition: border-color .15s, background .15s; }
+  .check:hover { border-color: #46598a; }
+  .check.late { border-color: rgba(255,92,110,.45); background: rgba(255,92,110,.06); }
+  .box { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--muted); display: grid; place-items: center; transition: .15s; }
+  .check[aria-pressed="true"] .box { background: var(--good); border-color: var(--good); }
+  .check[aria-pressed="true"] .box::after { content: "✓"; color: #0f1420; font-size: 12px; font-weight: 700; }
+  .check[aria-pressed="true"] .t { text-decoration: line-through; color: var(--muted); }
+  .progress { display: flex; align-items: center; gap: 12px; }
+  .progress .track { flex: 1; }
+
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .col { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px; min-height: 230px; transition: border-color .15s, background .15s; }
+  .col[data-over] { border-color: var(--accent); background: var(--accent-dim); }
+  .col h4 { display: flex; justify-content: space-between; font: 600 12px Inter, sans-serif; color: var(--muted); padding: 4px 4px 8px; }
+  .col ul { list-style: none; display: grid; gap: 6px; min-height: 160px; align-content: start; }
+  .card { background: var(--bg-3); border: 1px solid var(--line); border-radius: 9px; padding: 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 8px; position: relative; }
+  .card:has(.handle:focus-visible) { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+  .card.lift { z-index: 10; scale: 1.03; box-shadow: 0 16px 30px -10px rgba(0,0,0,.8); pointer-events: none; border-color: var(--accent); }
+  .handle { grid-row: span 2; width: 22px; border-radius: 6px; color: var(--muted); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; display: grid; place-items: center; font-size: 14px; letter-spacing: -2px; }
+  .handle:is(:hover, :focus-visible) { background: var(--bg-2); color: var(--text); }
+  html.grabbing, html.grabbing * { cursor: grabbing !important; }
+  .card code { font: 500 11px "Space Grotesk", monospace; color: var(--accent-2); }
+  .card .t { font-size: 12.5px; line-height: 1.35; }
+  .card .open { text-align: left; }
+  .card .open:hover .t { text-decoration: underline; }
+  .card .mv { grid-column: 2; display: flex; gap: 4px; justify-content: flex-end; }
+  .card .mv button { font-size: 11px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+  .card .mv button:hover { color: var(--text); border-color: var(--accent); }
+  .card .mv button[hidden] { display: none; }
+  dialog { margin: auto; width: min(440px, 92vw); background: var(--bg-2); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  dialog::backdrop { background: rgba(5,8,14,.7); backdrop-filter: blur(3px); }
+  dialog h4 { font: 700 20px "Space Grotesk", sans-serif; margin: 4px 0 12px; }
+  dialog ol { padding-left: 18px; display: grid; gap: 6px; color: var(--muted); margin: 12px 0 18px; }
+  dialog form { display: flex; justify-content: flex-end; }
+
+  @keyframes pop { from { opacity: 0; translate: 0 6px; } }
+  .ba { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .ba div { border: 0; border-radius: 0; background: none; padding: 0; }
+  .ba b { font: 700 16px/1.4 "Space Grotesk", sans-serif; }
+  .ba p { font-size: 16px; }
+  .win { box-shadow: none; font-size: 14px; }
+  .win::after { content: none; }
+  .bar i { display: none; }
+  .bar em { margin-left: 0; }
+  .ctrl button.primary { background: #1768e0; border-color: #1768e0; }
+  .check[aria-pressed="true"] .box::after { color: var(--bg); }
+
+  #sobre p { font-size: clamp(20px, 2.3vw, 25px); line-height: 1.5; max-width: 36em; margin-bottom: 26px; }
+  footer { margin-top: 90px; padding: 26px 0 40px; color: var(--muted); font-size: 15px; }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--text); color: var(--fundo); font-weight: 600; padding: 12px 20px; border-radius: 10px; font-size: 15px; opacity: 0; pointer-events: none; transition: .25s; z-index: 40; width: max-content; max-width: 90vw; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 860px) {
+    html { scroll-padding-top: 76px; }
+    .lado { inset: 0 0 auto; width: auto; padding: 0 20px; height: 60px; flex-direction: row-reverse; align-items: center; justify-content: space-between; background: var(--fundo); }
+    .ajustes { display: flex; gap: 20px; }
+    .ajustes button { padding: 9px 0; }
+    #menu { display: block; padding: 9px 0; font-weight: 700; }
+    .lado nav ol { display: none; }
+    .lado.aberto nav ol { display: grid; position: absolute; inset: 60px 0 auto; background: var(--fundo); padding: 10px 20px 26px; border-bottom: 1px solid var(--line); font-size: 24px; }
+    .lado ol [aria-current] { translate: 0 0; }
+    .tudo { width: auto; margin: 0 20px; }
+    header { padding: 92px 0 10px; }
+    .foto { width: 156px; height: 156px; }
+    h1 { font-size: 18.5vw; margin-top: 22px; }
+    section { padding-top: 54px; }
+  }
+  @media (max-width: 560px) {
+    .li, summary { font-size: 19px; gap: 10px; }
+    .li span:last-child, summary span:last-child { font-size: 15px; max-width: 48%; }
+    .ba { grid-template-columns: 1fr; gap: 16px; }
+    .steps button { padding: 6px; }
+    .steps .lbl { display: none; }
+    .board { grid-template-columns: 1fr; }
+    .col { min-height: 0; }
+    .col ul { min-height: 52px; }
+    .kv { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="malha" aria-hidden="true"></canvas>
+
+<div class="lado" id="lado">
+  <nav aria-label="Principal">
+    <button type="button" id="menu" aria-expanded="false" aria-controls="paginas">Menu</button>
+    <ol id="paginas">
+      <li><a href="#inicio"><i>00.</i>início</a></li>
+      <li><a href="#trabalhos"><i>01.</i>trabalhos</a></li>
+      <li><a href="#sobre"><i>02.</i>sobre</a></li>
+      <li><a href="#contato"><i>03.</i>contato</a></li>
+    </ol>
+  </nav>
+  <div class="ajustes">
+    <button type="button" id="som" aria-pressed="false">Ligar som</button>
+    <button type="button" id="luz" aria-pressed="false">Acender luz</button>
+    <div class="idioma" role="group" aria-label="Idioma"><button type="button" data-l="pt" aria-pressed="true" lang="pt-BR">PT</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></div>
+  </div>
+</div>
+
+<div class="tudo">
+  <header id="inicio">
+    <button type="button" class="foto" id="foto" aria-label="Foto de Vinicius Belson"><img src="/foto-perfil.jpg" alt="" width="184" height="184"></button>
+    <h1>Vinicius Belson</h1>
+    <p id="cargo" aria-live="polite">Founder. Produto e tecnologia.</p>
+  </header>
+  <main>
+    <section id="trabalhos">
+      <h2><i>01.</i><span>Trabalhos</span></h2>
+      <details id="p-na">
+        <summary><b>SINA</b><u></u><span>fábrica de embalagens</span></summary>
+        <div class="pane">
+          <div class="info">
+            <h3 class="sr-only">SINA</h3>
+            <div class="ba">
+              <div class="before"><b>Antes</b><p>Pedido anotado à mão, estoque conferido no olho e nota digitada de novo em outro programa.</p></div>
+              <div class="after"><b>Depois</b><p>O pedido entra sozinho e passa por estoque, produção, nota e expedição sem ninguém redigitar nada.</p></div>
+            </div>
+          </div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><em>SINA</em><span class="demo">dados fictícios</span></div>
+            <div class="body">
+              <div class="hint">Clique em “Avançar” para seguir o pedido.</div>
+              <ol class="steps" id="na-steps"></ol>
+              <div class="stage tile" id="na-stage" aria-live="polite"></div>
+              <div class="ctrl">
+                <button type="button" id="na-prev">◀ Voltar</button>
+                <button type="button" id="na-next" class="primary">Avançar ▶</button>
+                <button type="button" id="na-play" aria-pressed="false">Reproduzir</button>
+              </div>
+              <div class="log" id="na-log" aria-label="Histórico do pedido"></div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details id="p-nc">
+        <summary><b>Newcont</b><u></u><span>contabilidade</span></summary>
+        <div class="pane">
+          <div class="info">
+            <h3 class="sr-only">Newcont</h3>
+            <div class="ba">
+              <div class="before"><b>Antes</b><p>Uma planilha por cliente e prazos lembrados de cabeça. O atraso só aparecia quando o cliente reclamava.</p></div>
+              <div class="after"><b>Depois</b><p>Cada obrigação tem prazo e situação. O que vence hoje ou já atrasou aparece em destaque.</p></div>
+            </div>
+          </div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><em>Rotinas do mês</em><span class="demo">dados fictícios</span></div>
+            <div class="body">
+              <div class="hint">Mude o dia e marque as tarefas.</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+                <div class="seg" id="nc-seg" role="group" aria-label="Empresa">
+                  <button type="button" aria-pressed="true" data-v="0">Empresa Exemplo A</button>
+                  <button type="button" aria-pressed="false" data-v="1">Empresa Exemplo B</button>
+                </div>
+                <div class="sum" id="nc-sum" aria-live="polite"></div>
+              </div>
+              <div class="day tile">
+                <label for="nc-day"><span>Dia do mês</span><strong id="nc-dayv">12</strong></label>
+                <input type="range" id="nc-day" min="1" max="30" value="12">
+              </div>
+              <div class="checks" id="nc-list"></div>
+              <div class="progress"><div class="track"><b id="nc-bar"></b></div><strong id="nc-pct">0%</strong></div>
+            </div>
+          </div>
+        </div>
+      </details>
+      <details id="p-aa">
+        <summary><b>Alfa Aeronáutica</b><u></u><span>aviação</span></summary>
+        <div class="pane">
+          <div class="info">
+            <h3 class="sr-only">Alfa Aeronáutica</h3>
+            <div class="ba">
+              <div class="before"><b>Antes</b><p>Ordens em papel e mensagens soltas. Para saber o andamento, era preciso perguntar.</p></div>
+              <div class="after"><b>Depois</b><p>Um quadro com todas as ordens. Mover o cartão atualiza a situação para toda a equipe.</p></div>
+            </div>
+          </div>
+          <div class="win">
+            <div class="bar"><i></i><i></i><i></i><em>Ordens de serviço</em><span class="demo">dados fictícios</span></div>
+            <div class="body">
+              <div class="hint">Arraste os cartões ou use as setas.</div>
+              <div class="board" id="aa-board">
+                <div class="col" data-col="a"><h4>Aberta <span class="n"></span></h4><ul></ul></div>
+                <div class="col" data-col="e"><h4>Em andamento <span class="n"></span></h4><ul></ul></div>
+                <div class="col" data-col="c"><h4>Concluída <span class="n"></span></h4><ul></ul></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+<dialog id="aa-dlg" aria-labelledby="aa-dlg-t">
+  <code id="aa-dlg-c" class="muted"></code>
+  <h4 id="aa-dlg-t"></h4>
+  <span id="aa-dlg-s"></span>
+  <ol id="aa-dlg-l"></ol>
+  <form method="dialog"><div class="ctrl"><button class="primary">Fechar</button></div></form>
+</dialog>
+    <section id="sobre">
+      <h2><i>02.</i><span>Sobre</span></h2>
+      <p>Sou founder de um e-commerce e faço sistemas para outras empresas. Vivo os mesmos problemas de quem me procura: estoque que não bate, prazo que escapa, planilha que ninguém aguenta mais.</p>
+      <div class="li"><b>Sistemas web</b><u></u><span>Python, Flask, JavaScript</span></div>
+      <div class="li"><b>Automação</b><u></u><span>rotinas, integrações, IA</span></div>
+      <div class="li"><b>E-commerce</b><u></u><span>Shopee, Mercado Livre, TikTok Shop</span></div>
+      <div class="li"><b>Design</b><u></u><span>fotos, artes, identidade</span></div>
+    </section>
+    <section id="contato">
+      <h2><i>03.</i><span>Contato</span></h2>
+      <a class="li" id="wa" href="https://wa.me/5511947896428" target="_blank" rel="noopener"><b>WhatsApp</b><u></u><span>(11) 94789-6428</span></a>
+      <button type="button" class="li copy-dc"><b>Discord</b><u></u><span>zakivinico</span></button>
+      <a class="li" href="https://github.com/zakivinico" target="_blank" rel="noopener"><b>GitHub</b><u></u><span>zakivinico</span></a>
+    </section>
+  </main>
+  <footer>© <span id="year">2026</span> Vinicius Belson</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+const DISCORD = "zakivinico";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const guarda = (k, v) => { try { localStorage[k] = v; } catch {} };
+const le = k => { try { return localStorage[k]; } catch {} };
+function vt(fn) {
+  if (!document.startViewTransition || reduced || document.visibilityState !== "visible") { fn(); return null; }
+  const t = document.startViewTransition(fn);
+  t.ready.catch(() => {});
+  t.finished.catch(() => {});
+  return t;
+}
+$("#year").textContent = new Date().getFullYear();
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("on"), 2400);
+}
+let liveTimer;
+function announce(msg) {
+  const l = $("#live");
+  l.textContent = "";
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => l.textContent = msg, 120);
+}
+$$(".copy-dc").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(DISCORD); toast("Usuário do Discord copiado"); }
+  catch { toast("Discord: " + DISCORD); }
+}));
+
+const NA = [
+  { t: "Pedido chega", log: "Pedido #4821 recebido da Shopee",
+    html: `<h4>Novo pedido #4821 · Shopee</h4><p class="why">O pedido entra sozinho pela integração com o marketplace. Ninguém digita nada.</p>
+      <div class="row"><span>Saco 30x40 · 2.000 un</span><span class="chip b">Novo</span></div>
+      <div class="row"><span>Saco 50x70 · 1.500 un</span><span class="chip b">Novo</span></div>` },
+  { t: "Estoque", log: "Estoque reservado; faltam 600 un de Saco 50x70",
+    html: `<h4>Conferência de estoque</h4><p class="why">O sistema reserva o que tem em estoque e mostra exatamente o que falta.</p>
+      <div class="row"><span>Saco 30x40 · reserva 2.000 de 8.200</span><span class="chip g">OK</span></div><div class="track"><b data-w="24"></b></div>
+      <div class="row"><span>Saco 50x70 · reserva 900 de 1.500</span><span class="chip r">Faltam 600</span></div><div class="track"><b class="red" data-w="60"></b></div>` },
+  { t: "Produção", log: "OP-118 criada na Máquina 2 (600 un)",
+    html: `<h4>Ordem de produção OP-118</h4><p class="why">O que faltou vira uma ordem para a máquina que está livre.</p>
+      <div class="kv"><div><small>Item</small><strong>Saco 50x70</strong></div><div><small>Quantidade</small><strong>600 un</strong></div><div><small>Máquina</small><strong>2</strong></div></div>
+      <div class="row"><span>Produzindo…</span><span class="chip g" id="na-op">0%</span></div><div class="track"><b data-w="100" style="transition-duration:1.6s"></b></div>` },
+  { t: "Nota fiscal", log: "NF-e 000.123 autorizada",
+    html: `<h4>Nota fiscal emitida</h4><p class="why">Com tudo separado, a nota sai direto do pedido, sem redigitar cliente nem itens.</p>
+      <div class="kv"><div><small>Número</small><strong>000.123</strong></div><div><small>Valor</small><strong>R$ 1.480,00</strong></div><div><small>Situação</small><strong style="color:var(--good)">Autorizada</strong></div></div>` },
+  { t: "Expedição", log: "Pedido #4821 enviado",
+    html: `<h4>Pronto para envio</h4><p class="why">Etiqueta impressa e pedido marcado como enviado. O marketplace é atualizado.</p>
+      <div class="label"><b>PEDIDO #4821</b><b>Shopee</b><span>Cliente Exemplo · São Paulo/SP</span><span>2 volumes</span><div class="bars"></div></div>` },
+];
+let naStep = 0, naTimer = null;
+const naLog = [];
+function renderNA() {
+  $("#na-steps").innerHTML = NA.map((s, i) =>
+    `<li class="${i < naStep ? "done" : ""}"><button type="button" data-i="${i}" ${i === naStep ? 'aria-current="step"' : ""}><b>${i < naStep ? "✓" : i + 1}</b><span class="lbl">${s.t}</span></button></li>`).join("");
+  const t = vt(() => { $("#na-stage").innerHTML = NA[naStep].html; });
+  (t?.updateCallbackDone ?? Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$("#na-stage b[data-w]").forEach(b => b.style.width = b.dataset.w + "%");
+    const op = $("#na-op");
+    if (op) count(op, 100, v => Math.round(v) + "%", 1600);
+  })));
+  const time = `09:${String(12 + naStep * 7).padStart(2, "0")}`;
+  naLog.length = naStep + 1;
+  naLog[naStep] = `${time}  ${NA[naStep].log}`;
+  $("#na-log").innerHTML = naLog.map(l => `<span>${l}</span>`).join("");
+  $("#na-prev").disabled = naStep === 0;
+  $("#na-next").textContent = naStep === NA.length - 1 ? "Recomeçar ↺" : "Avançar ▶";
+}
+function fillLog() { for (let i = 0; i <= naStep; i++) naLog[i] = `09:${String(12 + i * 7).padStart(2, "0")}  ${NA[i].log}`; }
+function goNA(i) { naStep = Math.max(0, Math.min(NA.length - 1, i)); fillLog(); renderNA(); }
+$("#na-steps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { stopPlay(); goNA(+b.dataset.i); } });
+$("#na-prev").addEventListener("click", () => { stopPlay(); goNA(naStep - 1); });
+$("#na-next").addEventListener("click", () => { stopPlay(); goNA(naStep === NA.length - 1 ? 0 : naStep + 1); });
+function stopPlay() { clearInterval(naTimer); naTimer = null; $("#na-play").setAttribute("aria-pressed", "false"); $("#na-play").textContent = "Reproduzir"; }
+$("#na-play").addEventListener("click", () => {
+  if (naTimer) return stopPlay();
+  if (naStep === NA.length - 1) goNA(0);
+  $("#na-play").setAttribute("aria-pressed", "true");
+  $("#na-play").textContent = "Pausar";
+  naTimer = setInterval(() => { if (naStep === NA.length - 1) return stopPlay(); goNA(naStep + 1); }, 2400);
+});
+goNA(0);
+
+function count(el, to, fmt, d = 600) {
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / d), v = to * (1 - Math.pow(1 - k, 3));
+    el.textContent = fmt(v);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const NC = [
+  [["Folha de pagamento", 5, true], ["FGTS", 7, true], ["Envio de guias ao cliente", 10, false], ["DCTFWeb", 15, false], ["DAS / Simples Nacional", 20, false], ["Conciliação bancária", 25, false]],
+  [["Folha de pagamento", 5, true], ["FGTS", 7, false], ["Envio de guias ao cliente", 10, false], ["Apuração de impostos", 12, false], ["DCTFWeb", 15, false], ["Fechamento contábil", 28, false]],
+];
+let ncCur = 0;
+function ncStatus(it, day) {
+  if (it[2]) return ['<span class="chip g">Entregue</span>', "ok"];
+  if (day > it[1]) return [`<span class="chip r">Atrasada ${day - it[1]}d</span>`, "late"];
+  if (day === it[1]) return ['<span class="chip w">Vence hoje</span>', "today"];
+  if (it[1] - day <= 3) return [`<span class="chip b">Em ${it[1] - day}d</span>`, "soon"];
+  return [`<span class="chip m">dia ${it[1]}</span>`, "later"];
+}
+function renderNC() {
+  const day = +$("#nc-day").value, list = NC[ncCur];
+  $("#nc-dayv").textContent = day;
+  const st = list.map(it => ncStatus(it, day));
+  $("#nc-list").innerHTML = list.map((it, i) =>
+    `<button type="button" class="check ${st[i][1] === "late" ? "late" : ""}" aria-pressed="${it[2]}" data-i="${i}"><span class="box"></span><span class="t">${it[0]}</span>${st[i][0]}</button>`).join("");
+  const done = list.filter(x => x[2]).length, late = st.filter(s => s[1] === "late").length, today = st.filter(s => s[1] === "today").length;
+  $("#nc-sum").innerHTML = `<span class="chip g">${done}/${list.length} entregues</span>` + (late ? `<span class="chip r">${late} atrasada${late > 1 ? "s" : ""}</span>` : "") + (today ? `<span class="chip w">${today} vence hoje</span>` : "");
+  const pct = Math.round(done / list.length * 100);
+  $("#nc-bar").style.width = pct + "%";
+  $("#nc-pct").textContent = pct + "%";
+}
+$("#nc-day").addEventListener("input", renderNC);
+$("#nc-list").addEventListener("click", e => {
+  const b = e.target.closest(".check");
+  if (!b) return;
+  const it = NC[ncCur][b.dataset.i];
+  it[2] = !it[2];
+  renderNC();
+  $(`#nc-list [data-i="${b.dataset.i}"]`).focus();
+  if (NC[ncCur].every(x => x[2])) toast("Tudo entregue neste mês ✓");
+});
+$("#nc-seg").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  $$("#nc-seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  ncCur = +b.dataset.v;
+  renderNC();
+});
+renderNC();
+
+const COLS = ["a", "e", "c"], COL_NAME = { a: "Aberta", e: "Em andamento", c: "Concluída" };
+const AA = [
+  { id: "OS-0142", t: "Inspeção de rotina", who: "Técnico A", c: "a", steps: ["Abrir ordem", "Separar checklist", "Inspecionar", "Registrar e assinar"] },
+  { id: "OS-0145", t: "Inspeção pré-voo", who: "Técnico B", c: "a", steps: ["Abrir ordem", "Inspeção externa", "Teste de sistemas", "Liberar"] },
+  { id: "OS-0143", t: "Troca de componente", who: "Técnico C", c: "e", steps: ["Abrir ordem", "Pedir peça", "Substituir", "Testar", "Registrar"] },
+  { id: "OS-0146", t: "Calibração de instrumento", who: "Técnico A", c: "e", steps: ["Abrir ordem", "Calibrar", "Conferir", "Registrar"] },
+  { id: "OS-0144", t: "Revisão de documentação", who: "Técnico B", c: "c", steps: ["Abrir ordem", "Revisar", "Arquivar"] },
+];
+function cardHTML(o) {
+  return `<li class="card" data-id="${o.id}" style="view-transition-name:${o.id.replace("-", "")}">
+    <button type="button" class="handle" aria-label="Arrastar ${o.id}">⋮⋮</button>
+    <button type="button" class="open"><code>${o.id}</code><div class="t">${o.t}</div><div class="muted" style="font-size:11px">${o.who}</div></button>
+    <div class="mv"><button type="button" data-d="-1" aria-label="Mover ${o.id} para a coluna anterior">◀</button><button type="button" data-d="1" aria-label="Mover ${o.id} para a próxima coluna">▶</button></div>
+  </li>`;
+}
+function renderAA() {
+  COLS.forEach(c => {
+    const col = $(`.col[data-col="${c}"]`);
+    $("ul", col).innerHTML = AA.filter(o => o.c === c).map(cardHTML).join("");
+    $(".n", col).textContent = AA.filter(o => o.c === c).length;
+  });
+  $$("#aa-board .card").forEach(card => {
+    const o = AA.find(x => x.id === card.dataset.id), i = COLS.indexOf(o.c);
+    $('[data-d="-1"]', card).hidden = i === 0;
+    $('[data-d="1"]', card).hidden = i === COLS.length - 1;
+  });
+}
+function moveOS(id, to, focusSel) {
+  const o = AA.find(x => x.id === id);
+  if (!o || o.c === to) return;
+  o.c = to;
+  const t = vt(() => renderAA());
+  const refocus = () => { const c = $(`#aa-board .card[data-id="${id}"]`); const f = focusSel && $(focusSel, c); (f && !f.hidden ? f : $(".handle", c)).focus({ preventScroll: true }); c.scrollIntoView({ block: "nearest", inline: "nearest" }); };
+  t && t.updateCallbackDone ? t.updateCallbackDone.then(refocus) : refocus();
+  announce(`${id} movida para ${COL_NAME[to]}`);
+  if (to === "c" && AA.every(x => x.c === "c")) toast("Todas as ordens concluídas ✓");
+}
+$("#aa-board").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const mv = e.target.closest(".mv button");
+  if (mv) {
+    const o = AA.find(x => x.id === card.dataset.id), d = +mv.dataset.d;
+    return moveOS(o.id, COLS[COLS.indexOf(o.c) + d], `[data-d="${d}"]`);
+  }
+  if (e.target.closest(".open")) openOS(card.dataset.id);
+});
+function openOS(id) {
+  const o = AA.find(x => x.id === id), dlg = $("#aa-dlg");
+  const doneN = o.c === "c" ? o.steps.length : o.c === "e" ? Math.ceil(o.steps.length / 2) : 1;
+  $("#aa-dlg-c").textContent = o.id + " · " + o.who;
+  $("#aa-dlg-t").textContent = o.t;
+  $("#aa-dlg-s").innerHTML = `<span class="chip ${o.c === "c" ? "g" : o.c === "e" ? "b" : "w"}">${COL_NAME[o.c]}</span>`;
+  $("#aa-dlg-l").innerHTML = o.steps.map((s, i) => `<li style="color:${i < doneN ? "var(--text)" : ""}">${i < doneN ? "✓ " : ""}${s}</li>`).join("");
+  dlg.showModal();
+}
+
+let drag = null;
+$("#aa-board").addEventListener("pointerdown", e => {
+  const h = e.target.closest(".handle");
+  if (!h || e.button !== 0 || drag) return;
+  const card = h.closest(".card");
+  try { h.setPointerCapture(e.pointerId); } catch {}
+  drag = { id: card.dataset.id, card, h, pid: e.pointerId, x: e.clientX, y: e.clientY, over: null };
+  card.classList.add("lift");
+  card.style.viewTransitionName = "none";
+  document.documentElement.classList.add("grabbing");
+});
+document.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  drag.card.style.translate = `${e.clientX - drag.x}px ${e.clientY - drag.y}px`;
+  const col = document.elementFromPoint(e.clientX, e.clientY)?.closest(".col");
+  if (col !== drag.over) {
+    drag.over?.removeAttribute("data-over");
+    drag.over = col;
+    col?.setAttribute("data-over", "");
+  }
+});
+function endDrag(commit) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  d.over?.removeAttribute("data-over");
+  d.card.classList.remove("lift");
+  d.card.style.translate = "";
+  d.card.style.viewTransitionName = "";
+  document.documentElement.classList.remove("grabbing");
+  if (commit && d.over) moveOS(d.id, d.over.dataset.col);
+  else if (!commit) announce("Movimento cancelado");
+}
+document.addEventListener("pointerup", e => { if (drag && e.pointerId === drag.pid) endDrag(true); });
+document.addEventListener("pointercancel", e => { if (drag && e.pointerId === drag.pid) endDrag(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drag) endDrag(false); });
+renderAA();
+
+let ac = null, som = false;
+function clique(f = 520) {
+  if (!som || !ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = "sine";
+  o.frequency.setValueAtTime(f, t);
+  o.frequency.exponentialRampToValueAtTime(f * .6, t + .07);
+  g.gain.setValueAtTime(.09, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t + .08);
+  o.connect(g).connect(ac.destination);
+  o.start(t); o.stop(t + .09);
+}
+$("#som").addEventListener("click", e => {
+  som = !som;
+  ac ??= new AudioContext();
+  ac.resume();
+  e.currentTarget.setAttribute("aria-pressed", som);
+  e.currentTarget.textContent = som ? "Desligar som" : "Ligar som";
+});
+document.addEventListener("click", e => { if (e.target.closest("button, a, summary")) clique(e.target.closest("summary") ? 400 : 560); });
+
+const raiz = document.documentElement;
+function pintaLuz() {
+  const on = raiz.classList.contains("claro");
+  $("#luz").setAttribute("aria-pressed", on);
+  $("#luz").textContent = on ? "Apagar luz" : "Acender luz";
+}
+$("#luz").addEventListener("click", () => {
+  vt(() => { raiz.classList.toggle("claro"); pintaLuz(); });
+  setTimeout(() => { guarda("luz", raiz.classList.contains("claro") ? "1" : "0"); malha.cor(); }, 60);
+});
+pintaLuz();
+
+$("#menu").addEventListener("click", e => {
+  const on = $("#lado").classList.toggle("aberto");
+  e.currentTarget.setAttribute("aria-expanded", on);
+});
+function fechaMenu() { $("#lado").classList.remove("aberto"); $("#menu").setAttribute("aria-expanded", "false"); }
+$("#paginas").addEventListener("click", e => { if (e.target.closest("a")) fechaMenu(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#lado").classList.contains("aberto")) { fechaMenu(); $("#menu").focus(); } });
+
+const partes = ["inicio", "trabalhos", "sobre", "contato"].map(i => document.getElementById(i));
+function onde() {
+  const fim = innerHeight + scrollY >= raiz.scrollHeight - 4;
+  const at = fim ? partes[3] : partes.filter(p => p.getBoundingClientRect().top < innerHeight * .4).pop() || partes[0];
+  $$("#paginas a").forEach(a => a.hash === "#" + at.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}
+addEventListener("scroll", onde, { passive: true });
+onde();
+
+const malha = (() => {
+  const cv = $("#malha"), ctx = cv.getContext("2d");
+  let W, H, gap, mx = -999, my = -999, forca = 0, ondas = [], raf = 0, rgb = "";
+  function cor() { rgb = raiz.classList.contains("claro") ? ["70,110,190", "23,104,224", .2] : ["110,145,215", "75,160,255", .16]; pinta(); }
+  function mede() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; gap = W < 640 ? 30 : 28;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function pinta() {
+    ctx.clearRect(0, 0, W, H);
+    for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) {
+      let g = Math.max(0, 1 - Math.hypot(x - mx, y - my) / 190) * forca, ox = 0, oy = 0;
+      for (const o of ondas) {
+        const dx = x - o.x, dy = y - o.y, r = Math.hypot(dx, dy) || 1, k = Math.abs(r - o.r);
+        if (k < 60) { const s = (1 - k / 60) * o.f; g = Math.max(g, s); ox += dx / r * s * 7; oy += dy / r * s * 7; }
+      }
+      ctx.fillStyle = `rgba(${g > .02 ? rgb[1] : rgb[0]},${rgb[2] + g * .75})`;
+      ctx.beginPath(); ctx.arc(x + ox, y + oy, 1.05 + g * 1.7, 0, 6.2832); ctx.fill();
+    }
+  }
+  function loop() {
+    raf = 0;
+    ondas.forEach(o => { o.r += 13; o.f = Math.max(0, 1 - o.r / Math.hypot(W, H)); });
+    ondas = ondas.filter(o => o.f > .02);
+    forca *= .965;
+    if (forca < .02) forca = 0;
+    pinta();
+    if (ondas.length || forca) raf = requestAnimationFrame(loop);
+  }
+  const vai = () => { if (!raf && !reduced) raf = requestAnimationFrame(loop); };
+  mede(); cor();
+  addEventListener("resize", () => { mede(); pinta(); });
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; forca = 1; vai(); }, { passive: true });
+  addEventListener("touchmove", e => { mx = e.touches[0].clientX; my = e.touches[0].clientY; forca = 1; vai(); }, { passive: true });
+  return { cor, onda(x, y) { ondas.push({ x, y, r: 40, f: 1 }); vai(); } };
+})();
+
+const falas = ["Qual planilha te irrita hoje?", "O café é por minha conta.", "Me chama no WhatsApp, é mais rápido."];
+let fi = 0, volta;
+$("#foto").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect(), c = $("#cargo");
+  malha.onda(r.left + r.width / 2, r.top + r.height / 2);
+  c.classList.remove("fala"); void c.offsetWidth; c.classList.add("fala");
+  c.textContent = falas[fi++ % falas.length];
+  clearTimeout(volta);
+  volta = setTimeout(() => { c.classList.remove("fala"); c.textContent = "Founder. Produto e tecnologia."; }, 3200);
+});
+
+const EN = {
+  "início": "home", "trabalhos": "work", "sobre": "about", "contato": "contact", "Trabalhos": "Work", "Sobre": "About", "Contato": "Contact",
+  "Ligar som": "Unmute", "Desligar som": "Mute", "Acender luz": "Lights on", "Apagar luz": "Lights off",
+  "Founder. Produto e tecnologia.": "Founder. Product and technology.",
+  "Qual planilha te irrita hoje?": "Which spreadsheet is bugging you today?", "O café é por minha conta.": "Coffee is on me.", "Me chama no WhatsApp, é mais rápido.": "Message me on WhatsApp, it's faster.",
+  "fábrica de embalagens": "packaging factory", "contabilidade": "accounting", "aviação": "aviation",
+  "Sou founder de um e-commerce e faço sistemas para outras empresas. Vivo os mesmos problemas de quem me procura: estoque que não bate, prazo que escapa, planilha que ninguém aguenta mais.": "I'm the founder of an e-commerce business and I build systems for other companies. I live with the same problems my clients have: stock that doesn't add up, deadlines that slip, spreadsheets nobody can stand anymore.",
+  "Sistemas web": "Web systems", "Automação": "Automation", "rotinas, integrações, IA": "routines, integrations, AI", "fotos, artes, identidade": "photos, artwork, identity",
+  "Antes": "Before", "Depois": "After", "dados fictícios": "sample data",
+  "Pedido anotado à mão, estoque conferido no olho e nota digitada de novo em outro programa.": "Orders written by hand, stock checked by eye and invoices typed again in another program.",
+  "O pedido entra sozinho e passa por estoque, produção, nota e expedição sem ninguém redigitar nada.": "Orders come in on their own and go through stock, production, invoicing and shipping with nobody retyping anything.",
+  "Uma planilha por cliente e prazos lembrados de cabeça. O atraso só aparecia quando o cliente reclamava.": "One spreadsheet per client and deadlines kept in people's heads. Delays only showed up when the client complained.",
+  "Cada obrigação tem prazo e situação. O que vence hoje ou já atrasou aparece em destaque.": "Every obligation has a deadline and a status. Whatever is due today or already late stands out.",
+  "Ordens em papel e mensagens soltas. Para saber o andamento, era preciso perguntar.": "Paper orders and scattered messages. To know the progress, you had to ask.",
+  "Um quadro com todas as ordens. Mover o cartão atualiza a situação para toda a equipe.": "One board with every order. Moving a card updates the status for the whole team.",
+  "Clique em “Avançar” para seguir o pedido.": "Click “Next” to follow the order.", "Mude o dia e marque as tarefas.": "Change the day and tick off the tasks.", "Arraste os cartões ou use as setas.": "Drag the cards or use the arrows.",
+  "◀ Voltar": "◀ Back", "Avançar ▶": "Next ▶", "Recomeçar ↺": "Start over ↺", "Reproduzir": "Play", "Pausar": "Pause", "Fechar": "Close",
+  "Pedido chega": "Order arrives", "Estoque": "Stock", "Produção": "Production", "Nota fiscal": "Invoice", "Expedição": "Shipping", "Novo": "New", "Faltam 600": "600 short",
+  "Novo pedido #4821 · Shopee": "New order #4821 · Shopee", "O pedido entra sozinho pela integração com o marketplace. Ninguém digita nada.": "The order comes in through the marketplace integration. Nobody types anything.",
+  "Saco 30x40 · 2.000 un": "Bag 30x40 · 2,000 pcs", "Saco 50x70 · 1.500 un": "Bag 50x70 · 1,500 pcs",
+  "Conferência de estoque": "Stock check", "O sistema reserva o que tem em estoque e mostra exatamente o que falta.": "The system reserves what is in stock and shows exactly what is missing.",
+  "Saco 30x40 · reserva 2.000 de 8.200": "Bag 30x40 · reserves 2,000 of 8,200", "Saco 50x70 · reserva 900 de 1.500": "Bag 50x70 · reserves 900 of 1,500",
+  "Ordem de produção OP-118": "Production order OP-118", "O que faltou vira uma ordem para a máquina que está livre.": "What was missing becomes an order for the machine that is free.",
+  "Item": "Item", "Saco 50x70": "Bag 50x70", "Quantidade": "Quantity", "600 un": "600 pcs", "Máquina": "Machine", "Produzindo…": "Producing…",
+  "Nota fiscal emitida": "Invoice issued", "Com tudo separado, a nota sai direto do pedido, sem redigitar cliente nem itens.": "With everything picked, the invoice comes straight from the order, with no retyping.",
+  "Número": "Number", "Valor": "Amount", "Situação": "Status", "Autorizada": "Authorized", "R$ 1.480,00": "R$ 1,480.00",
+  "Pronto para envio": "Ready to ship", "Etiqueta impressa e pedido marcado como enviado. O marketplace é atualizado.": "Label printed and order marked as shipped. The marketplace is updated.",
+  "PEDIDO #4821": "ORDER #4821", "Cliente Exemplo · São Paulo/SP": "Sample Customer · São Paulo/SP", "2 volumes": "2 packages",
+  "Rotinas do mês": "Monthly routines", "Empresa Exemplo A": "Sample Company A", "Empresa Exemplo B": "Sample Company B", "Dia do mês": "Day of the month",
+  "Folha de pagamento": "Payroll", "FGTS": "FGTS (severance fund)", "Envio de guias ao cliente": "Send payment slips to client", "DAS / Simples Nacional": "DAS / Simples Nacional tax", "Conciliação bancária": "Bank reconciliation", "Apuração de impostos": "Tax assessment", "Fechamento contábil": "Accounting close",
+  "Entregue": "Delivered", "Vence hoje": "Due today", "Tudo entregue neste mês ✓": "Everything delivered this month ✓",
+  "Ordens de serviço": "Work orders", "Aberta": "Open", "Em andamento": "In progress", "Concluída": "Done", "Todas as ordens concluídas ✓": "All orders done ✓",
+  "Inspeção de rotina": "Routine inspection", "Inspeção pré-voo": "Pre-flight inspection", "Troca de componente": "Component replacement", "Calibração de instrumento": "Instrument calibration", "Revisão de documentação": "Documentation review",
+  "Usuário do Discord copiado": "Discord username copied",
+};
+const PASSOS = { "Abrir ordem": "Open order", "Separar checklist": "Prepare checklist", "Inspecionar": "Inspect", "Registrar e assinar": "Record and sign", "Inspeção externa": "External inspection", "Teste de sistemas": "Systems test", "Liberar": "Release", "Pedir peça": "Order part", "Substituir": "Replace", "Testar": "Test", "Registrar": "Record", "Calibrar": "Calibrate", "Conferir": "Check", "Revisar": "Review", "Arquivar": "File" };
+const LOG = { "Pedido #4821 recebido da Shopee": "Order #4821 received from Shopee", "Estoque reservado; faltam 600 un de Saco 50x70": "Stock reserved; 600 pcs of Bag 50x70 missing", "OP-118 criada na Máquina 2 (600 un)": "OP-118 created on Machine 2 (600 pcs)", "NF-e 000.123 autorizada": "Invoice 000.123 authorized", "Pedido #4821 enviado": "Order #4821 shipped" };
+const REGRAS = [
+  [/^Atrasada (\d+)d$/, "$1d late"], [/^Em (\d+)d$/, "In $1d"], [/^dia (\d+)$/, "day $1"], [/^(\d+\/\d+) entregues$/, "$1 delivered"], [/^(\d+) atrasadas?$/, "$1 late"], [/^(\d+) vence hoje$/, "$1 due today"],
+  [/^(OS-\d+) movida para (.+)$/, (m, o, c) => `${o} moved to ${EN[c]}`], [/^Técnico (\w)$/, "Technician $1"], [/^(OS-\d+) · Técnico (\w)$/, "$1 · Technician $2"],
+  [/^(✓ )?(.+)$/, (m, v, t) => PASSOS[t] ? (v || "") + PASSOS[t] : m], [/^(\d\d:\d\d\s+)(.+)$/, (m, h, t) => LOG[t] ? h + LOG[t] : m],
+];
+let lingua = "pt";
+const originais = new Map();
+function traduz(no) {
+  if (no.nodeType !== 3 || no.parentElement?.closest("script, style")) return;
+  const cru = no.data, t = cru.trim();
+  if (!t) return;
+  let novo = EN[t];
+  if (!novo) { novo = t; for (const [r, s] of REGRAS) { const x = novo.replace(r, s); if (x !== novo) { novo = x; break; } } }
+  if (novo === t) return;
+  const final = cru.replace(t, () => novo);
+  originais.set(no, [cru, final]);
+  no.data = final;
+}
+function varre(el) {
+  if (el.nodeType === 3) return traduz(el);
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), l = [];
+  while (w.nextNode()) l.push(w.currentNode);
+  l.forEach(traduz);
+}
+const vigia = new MutationObserver(ms => ms.forEach(m => m.type === "characterData" ? traduz(m.target) : m.addedNodes.forEach(varre)));
+const ROTULOS = [["#foto", "Foto de Vinicius Belson", "Photo of Vinicius Belson"], ["#lado nav", "Principal", "Main"], [".idioma", "Idioma", "Language"], ["#nc-seg", "Empresa", "Company"], ["#na-log", "Histórico do pedido", "Order history"]];
+function idioma(l) {
+  if (l === lingua) return;
+  lingua = l;
+  guarda("lingua", l);
+  raiz.lang = l === "en" ? "en" : "pt-BR";
+  $$(".idioma button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  ROTULOS.forEach(([s, pt, en]) => $(s).setAttribute("aria-label", l === "en" ? en : pt));
+  $("#wa").href = "https://wa.me/5511947896428?text=" + encodeURIComponent(l === "en" ? "Hi Vinicius, I saw your portfolio!" : "Oi Vinicius, vi seu portfólio!");
+  if (l === "en") { varre(document.body); vigia.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  else {
+    vigia.disconnect();
+    originais.forEach(([cru, final], no) => { if (no.isConnected && no.data === final) no.data = cru; });
+    originais.clear();
+  }
+}
+$(".idioma").addEventListener("click", e => { const b = e.target.closest("button"); if (b) idioma(b.dataset.l); });
+$("#wa").href = "https://wa.me/5511947896428?text=" + encodeURIComponent("Oi Vinicius, vi seu portfólio!");
+if (le("lingua") === "en") idioma("en");
+</script>
+</body>
+</html>
