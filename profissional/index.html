@@ -409,8 +409,8 @@ $$(".copy-dc").forEach(b => b.addEventListener("click", async () => {
 }));
 
 const NA = [
-  { t: "Pedido chega", log: "Pedido #4821 recebido da Shopee",
-    html: `<h4>Novo pedido #4821 · Shopee</h4><p class="why">O pedido entra sozinho pela integração com o marketplace. Ninguém digita nada.</p>
+  { t: "Pedido chega", log: "Pedido #4821 recebido do Cliente Exemplo",
+    html: `<h4>Novo pedido #4821 · Cliente Exemplo</h4><p class="why">O pedido é lançado uma vez e segue sozinho por toda a fábrica.</p>
       <div class="row"><span>Saco 30x40 · 2.000 un</span><span class="chip b">Novo</span></div>
       <div class="row"><span>Saco 50x70 · 1.500 un</span><span class="chip b">Novo</span></div>` },
   { t: "Estoque", log: "Estoque reservado; faltam 600 un de Saco 50x70",
@@ -425,8 +425,8 @@ const NA = [
     html: `<h4>Nota fiscal emitida</h4><p class="why">Com tudo separado, a nota sai direto do pedido, sem redigitar cliente nem itens.</p>
       <div class="kv"><div><small>Número</small><strong>000.123</strong></div><div><small>Valor</small><strong>R$ 1.480,00</strong></div><div><small>Situação</small><strong style="color:var(--good)">Autorizada</strong></div></div>` },
   { t: "Expedição", log: "Pedido #4821 enviado",
-    html: `<h4>Pronto para envio</h4><p class="why">Etiqueta impressa e pedido marcado como enviado. O marketplace é atualizado.</p>
-      <div class="label"><b>PEDIDO #4821</b><b>Shopee</b><span>Cliente Exemplo · São Paulo/SP</span><span>2 volumes</span><div class="bars"></div></div>` },
+    html: `<h4>Pronto para envio</h4><p class="why">Etiqueta impressa e pedido liberado para a transportadora.</p>
+      <div class="label"><b>PEDIDO #4821</b><b>NF-e 000.123</b><span>Cliente Exemplo · São Paulo/SP</span><span>2 volumes</span><div class="bars"></div></div>` },
 ];
 let naStep = 0, naTimer = null;
 const naLog = [];
@@ -727,7 +727,7 @@ const EN = {
   "Clique em “Avançar” para seguir o pedido.": "Click “Next” to follow the order.", "Mude o dia e marque as tarefas.": "Change the day and tick off the tasks.", "Arraste os cartões ou use as setas.": "Drag the cards or use the arrows.",
   "◀ Voltar": "◀ Back", "Avançar ▶": "Next ▶", "Recomeçar ↺": "Start over ↺", "Reproduzir": "Play", "Pausar": "Pause", "Fechar": "Close",
   "Pedido chega": "Order arrives", "Estoque": "Stock", "Produção": "Production", "Nota fiscal": "Invoice", "Expedição": "Shipping", "Novo": "New", "Faltam 600": "600 short",
-  "Novo pedido #4821 · Shopee": "New order #4821 · Shopee", "O pedido entra sozinho pela integração com o marketplace. Ninguém digita nada.": "The order comes in through the marketplace integration. Nobody types anything.",
+  "Novo pedido #4821 · Cliente Exemplo": "New order #4821 · Sample Customer", "O pedido é lançado uma vez e segue sozinho por toda a fábrica.": "The order is entered once and moves through the whole factory on its own.",
   "Saco 30x40 · 2.000 un": "Bag 30x40 · 2,000 pcs", "Saco 50x70 · 1.500 un": "Bag 50x70 · 1,500 pcs",
   "Conferência de estoque": "Stock check", "O sistema reserva o que tem em estoque e mostra exatamente o que falta.": "The system reserves what is in stock and shows exactly what is missing.",
   "Saco 30x40 · reserva 2.000 de 8.200": "Bag 30x40 · reserves 2,000 of 8,200", "Saco 50x70 · reserva 900 de 1.500": "Bag 50x70 · reserves 900 of 1,500",
@@ -735,7 +735,7 @@ const EN = {
   "Item": "Item", "Saco 50x70": "Bag 50x70", "Quantidade": "Quantity", "600 un": "600 pcs", "Máquina": "Machine", "Produzindo…": "Producing…",
   "Nota fiscal emitida": "Invoice issued", "Com tudo separado, a nota sai direto do pedido, sem redigitar cliente nem itens.": "With everything picked, the invoice comes straight from the order, with no retyping.",
   "Número": "Number", "Valor": "Amount", "Situação": "Status", "Autorizada": "Authorized", "R$ 1.480,00": "R$ 1,480.00",
-  "Pronto para envio": "Ready to ship", "Etiqueta impressa e pedido marcado como enviado. O marketplace é atualizado.": "Label printed and order marked as shipped. The marketplace is updated.",
+  "Pronto para envio": "Ready to ship", "Etiqueta impressa e pedido liberado para a transportadora.": "Label printed and order released to the carrier.",
   "PEDIDO #4821": "ORDER #4821", "Cliente Exemplo · São Paulo/SP": "Sample Customer · São Paulo/SP", "2 volumes": "2 packages",
   "Rotinas do mês": "Monthly routines", "Empresa Exemplo A": "Sample Company A", "Empresa Exemplo B": "Sample Company B", "Dia do mês": "Day of the month",
   "Folha de pagamento": "Payroll", "FGTS": "FGTS (severance fund)", "Envio de guias ao cliente": "Send payment slips to client", "DAS / Simples Nacional": "DAS / Simples Nacional tax", "Conciliação bancária": "Bank reconciliation", "Apuração de impostos": "Tax assessment", "Fechamento contábil": "Accounting close",
@@ -745,7 +745,7 @@ const EN = {
   "Usuário do Discord copiado": "Discord username copied",
 };
 const PASSOS = { "Abrir ordem": "Open order", "Separar checklist": "Prepare checklist", "Inspecionar": "Inspect", "Registrar e assinar": "Record and sign", "Inspeção externa": "External inspection", "Teste de sistemas": "Systems test", "Liberar": "Release", "Pedir peça": "Order part", "Substituir": "Replace", "Testar": "Test", "Registrar": "Record", "Calibrar": "Calibrate", "Conferir": "Check", "Revisar": "Review", "Arquivar": "File" };
-const LOG = { "Pedido #4821 recebido da Shopee": "Order #4821 received from Shopee", "Estoque reservado; faltam 600 un de Saco 50x70": "Stock reserved; 600 pcs of Bag 50x70 missing", "OP-118 criada na Máquina 2 (600 un)": "OP-118 created on Machine 2 (600 pcs)", "NF-e 000.123 autorizada": "Invoice 000.123 authorized", "Pedido #4821 enviado": "Order #4821 shipped" };
+const LOG = { "Pedido #4821 recebido do Cliente Exemplo": "Order #4821 received from Sample Customer", "Estoque reservado; faltam 600 un de Saco 50x70": "Stock reserved; 600 pcs of Bag 50x70 missing", "OP-118 criada na Máquina 2 (600 un)": "OP-118 created on Machine 2 (600 pcs)", "NF-e 000.123 autorizada": "Invoice 000.123 authorized", "Pedido #4821 enviado": "Order #4821 shipped" };
 const REGRAS = [
   [/^Atrasada (\d+)d$/, "$1d late"], [/^Em (\d+)d$/, "In $1d"], [/^dia (\d+)$/, "day $1"], [/^(\d+\/\d+) entregues$/, "$1 delivered"], [/^(\d+) atrasadas?$/, "$1 late"], [/^(\d+) vence hoje$/, "$1 due today"],
   [/^(OS-\d+) movida para (.+)$/, (m, o, c) => `${o} moved to ${EN[c]}`], [/^Técnico (\w)$/, "Technician $1"], [/^(OS-\d+) · Técnico (\w)$/, "$1 · Technician $2"],
